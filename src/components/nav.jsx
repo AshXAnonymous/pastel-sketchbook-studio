@@ -11,9 +11,16 @@ export function Nav() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    const visibleSections = new Set();
     const obs = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) visibleSections.add(target.id);
+          else visibleSections.delete(target.id);
+        });
+
+        const current = sections.findLast(({ id }) => visibleSections.has(id));
+        if (current) setActive(current.id);
       },
       { rootMargin: "-40% 0px -55% 0px" },
     );
@@ -32,15 +39,15 @@ export function Nav() {
   return (
     <>
       <header className="fixed inset-x-0 top-3 z-50 flex justify-center px-3">
-        <nav className="paper grain flex w-full max-w-3xl items-center justify-between gap-2 bg-card/90 px-4 py-2 backdrop-blur-sm">
+        <nav className="paper grain flex w-full max-w-5xl items-center justify-between gap-2 bg-card/90 px-4 py-2 backdrop-blur-sm">
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="font-display text-lg text-ink transition-transform hover:-rotate-3"
+            className="min-w-0 truncate font-display text-lg text-ink transition-transform hover:-rotate-3"
           >
-            ansh ✦
+            ansh ✦ Chai☕• Code• Curiosity
           </button>
 
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden shrink-0 items-center gap-1 whitespace-nowrap lg:flex">
             {sections.map((s) => (
               <li key={s.id}>
                 <motion.button
@@ -60,7 +67,7 @@ export function Nav() {
             onClick={() => setOpen((o) => !o)}
             aria-label="menu"
             aria-expanded={open}
-            className="sketch bg-secondary/60 px-3 py-1 font-marker text-lg text-ink md:hidden"
+            className="sketch shrink-0 whitespace-nowrap bg-secondary/60 px-3 py-1 font-marker text-lg text-ink lg:hidden"
           >
             {open ? "close ✕" : "menu ☰"}
           </button>
@@ -71,7 +78,7 @@ export function Nav() {
         <motion.div
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="fixed inset-x-3 top-20 z-50 md:hidden"
+          className="fixed inset-x-3 top-20 z-50 lg:hidden"
         >
           <ul className="paper grain space-y-1 bg-card p-3">
             {sections.map((s, i) => (

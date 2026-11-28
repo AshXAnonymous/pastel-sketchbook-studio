@@ -113,8 +113,10 @@ export function Work() {
 
 function Timeline() {
   return (
-    <div className="mt-24">
-      <h3 className="mb-12 text-center text-3xl text-ink">the road here ✎</h3>
+    <section id="milestones" aria-labelledby="milestones-title" className="mt-24 scroll-mt-28">
+      <h3 id="milestones-title" className="mb-12 text-center text-3xl text-ink">
+        the road here ✎
+      </h3>
       <div className="relative mx-auto max-w-3xl">
         <svg
           viewBox="0 0 20 100"
@@ -162,6 +164,6 @@ function Timeline() {
           ))}
         </ol>
       </div>
-    </div>
+    </section>
   );
 }

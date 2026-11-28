@@ -6,6 +6,7 @@ export const profile = {
   name: "ANSH VERMA",
   greeting: "Hey! I'm Ansh 👋",
   tagline: "creative developer • digital builder • curious creator",
+  
   intro:
     "I build fun, thoughtful, and beautiful digital experiences with code, creativity, and lots of curiosity.",
   portrait: "/placeholder-ansh-portrait.png",
@@ -170,7 +171,7 @@ export const compliments = [
 export const sections = [
   { id: "about", label: "about me ✿" },
   { id: "work", label: "my little universe ✦" },
-  { id: "services", label: "things i can do ♡" },
+  { id: "milestones", label: "My Milestones" },
   { id: "contact", label: "say hello! ☁" },
 ];
 

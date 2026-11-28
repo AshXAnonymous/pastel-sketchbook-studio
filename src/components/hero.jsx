@@ -1,7 +1,51 @@
-import { motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { Arrow, Cloud, Flower, Heart, PokeDoodle, Star } from "./doodles";
 import { scrollToId } from "./nav";
+
+const roles = ["Full Stack Developer", "UI/UX Designer", "Graphic Designer", "Freelancer"];
+
+function RoleSlider() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const reducedMotion = useReducedMotion();
+  const role = roles[roleIndex];
+
+  useEffect(() => {
+    if (reducedMotion) return;
+
+    // Keep the first role visible long enough to read after the opening animation.
+    const delay = roleIndex === 0 ? 6000 : 3000;
+    const timer = window.setTimeout(() => {
+      setRoleIndex((index) => (index + 1) % roles.length);
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [reducedMotion, roleIndex]);
+
+  return (
+    <div className="mt-5 font-marker text-ink">
+      <p className="sr-only motion-reduce:not-sr-only motion-reduce:text-xl">{roles.join(" • ")}</p>
+      <div
+        aria-hidden="true"
+        className="h-9 overflow-hidden text-3xl leading-9 font-semibold whitespace-nowrap motion-reduce:hidden"
+      >
+        <AnimatePresence initial={false} mode="wait">
+          <motion.span
+            key={role}
+            className="block"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: "easeInOut" }}
+          >
+            {role}
+          </motion.span>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
   return (
@@ -25,9 +69,7 @@ export function Hero() {
         <h1 className="mt-5 text-5xl leading-tight text-ink sm:text-6xl lg:text-7xl">
           {profile.name}
         </h1>
-        <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-ink-soft md:mx-0 md:text-lg">
-          {profile.intro}
-        </p>
+        <RoleSlider />
 
         <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
           <motion.button
@@ -38,14 +80,16 @@ export function Hero() {
           >
             Explore my world ↓
           </motion.button>
-          <motion.button
+          <motion.a
             whileHover={{ y: -4, rotate: 2, scale: 1.04 }}
             whileTap={{ scale: 0.94 }}
-            onClick={() => scrollToId("contact")}
+            href="/Doc/My%20Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="sketch bg-card px-6 py-3 font-marker text-xl text-ink shadow-[3px_4px_0_rgba(0,0,0,0.12)]"
           >
-            Let&apos;s make something! ✦
-          </motion.button>
+            My Resume
+          </motion.a>
         </div>
 
         <div className="mt-6 hidden items-center gap-2 md:flex">
