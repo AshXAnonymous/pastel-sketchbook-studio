@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { experience, projects } from "@/data/portfolio";
-import { Arrow, SectionTitle, Squiggle, Star } from "./doodles";
+import { Arrow, SectionTechDoodles, SectionTitle, Squiggle, Star } from "./doodles";
 
 const cardTints = ["bg-pink/60", "bg-sky/60", "bg-butter/60", "bg-mint/60"];
 
@@ -10,7 +10,12 @@ export function Work() {
 
   return (
     <section id="work" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-24">
-      <SectionTitle kicker="my little universe of work">things i&apos;ve made ✦</SectionTitle>
+      <SectionTitle
+        kicker="my little universe of work"
+        doodles={{ left: "gitHub", right: "terminal" }}
+      >
+        things i&apos;ve made ✦
+      </SectionTitle>
 
       <div className="grid gap-8 sm:grid-cols-2">
         {projects.map((p, i) => (
@@ -113,7 +118,12 @@ export function Work() {
 
 function Timeline() {
   return (
-    <section id="milestones" aria-labelledby="milestones-title" className="mt-24 scroll-mt-28">
+    <section
+      id="milestones"
+      aria-labelledby="milestones-title"
+      className="relative mt-24 scroll-mt-28"
+    >
+      <SectionTechDoodles left="branch" right="chip" />
       <h3 id="milestones-title" className="mb-12 text-center text-3xl text-ink">
         the road here ✎
       </h3>

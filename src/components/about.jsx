@@ -7,7 +7,9 @@ const noteColors = ["bg-pink/70", "bg-sky/70", "bg-mint/70", "bg-butter/70"];
 export function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-24">
-      <SectionTitle kicker="get to know me">a little bit about me ✿</SectionTitle>
+      <SectionTitle kicker="get to know me" doodles={{ left: "code", right: "database" }}>
+        a little bit about me ✿
+      </SectionTitle>
 
       <div className="grid gap-8 md:grid-cols-5">
         <motion.div

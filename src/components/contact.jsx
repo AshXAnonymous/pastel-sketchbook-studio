@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { profile, socials } from "@/data/portfolio";
-import { Cloud, Heart, PokeDoodle, SectionTitle, Star } from "./doodles";
+import { Cloud, Heart, PokeDoodle, SectionTitle, Star, TechDoodle } from "./doodles";
 
 const emptyForm = { name: "", email: "", message: "" };
 
@@ -111,7 +111,9 @@ export function Contact() {
 
   return (
     <section id="contact" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-24">
-      <SectionTitle kicker="don't be a stranger">let&apos;s be internet friends! ☺</SectionTitle>
+      <SectionTitle kicker="don't be a stranger" doodles={{ left: "loop", right: "paperPlane" }}>
+        let&apos;s be internet friends! ☺
+      </SectionTitle>
 
       <div className="grid gap-8 md:grid-cols-2">
         <motion.form
@@ -219,6 +221,10 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="relative mt-10 border-t-2 border-dashed border-ink/25 px-5 py-12 text-center">
+      <TechDoodle
+        name="code"
+        className="absolute top-1 left-[14%] size-9 -rotate-12 text-ink/25 md:size-11 lg:top-1/3 lg:left-[17%]"
+      />
       <p className="font-marker text-xl text-ink">made with code + curiosity + a little chaos ♡</p>
       <p className="mt-3 font-display text-2xl text-ink">{profile.name}</p>
       <ul className="mt-4 flex flex-wrap justify-center gap-4">

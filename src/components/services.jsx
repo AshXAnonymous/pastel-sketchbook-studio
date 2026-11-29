@@ -7,7 +7,9 @@ const tints = ["bg-lilac/60", "bg-peach/60", "bg-sky/60", "bg-mint/60"];
 export function Services() {
   return (
     <section id="services" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-24">
-      <SectionTitle kicker="how i can help">things i can help with ♡</SectionTitle>
+      <SectionTitle kicker="how i can help" doodles={{ left: "vsCode", right: "pen" }}>
+        things i can help with ♡
+      </SectionTitle>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {services.map((s, i) => (

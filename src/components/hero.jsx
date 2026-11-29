@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { profile } from "@/data/portfolio";
-import { Arrow, Cloud, Flower, Heart, PokeDoodle, Star } from "./doodles";
+import { Arrow, Cloud, Flower, Heart, HeroTechDoodles, PokeDoodle, Star } from "./doodles";
 import { scrollToId } from "./nav";
 
 const roles = ["Full Stack Developer", "UI/UX Designer", "Graphic Designer", "Freelancer"];
@@ -50,6 +50,7 @@ function RoleSlider() {
 export function Hero() {
   return (
     <section className="relative mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center gap-10 px-5 pb-16 pt-32 md:flex-row md:gap-16">
+      <HeroTechDoodles />
       <div className="pointer-events-none absolute inset-0 hidden md:block">
         <PokeDoodle className="absolute left-6 top-32" message="hi there ☺">
           <Cloud className="h-12 w-16" />
