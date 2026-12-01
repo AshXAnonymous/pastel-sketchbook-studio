@@ -1,61 +1,254 @@
+import { Atom, Box, Coffee, Container, Figma, Layers, Leaf, Sprout, Waves } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
-import { bio, profile, skills } from "@/data/portfolio";
-import { Arrow, Heart, SectionTitle, Star, TechDoodle } from "./doodles";
+import { bio, profile } from "@/data/portfolio";
+import { Arrow, Cloud, Heart, SectionTitle, Star, TechDoodle } from "./doodles";
 
-const noteColors = ["bg-pink/70", "bg-sky/70", "bg-mint/70", "bg-butter/70"];
+const defaultSkill = "Frontend Development";
+const learningSkill = "Creative Development";
+
+const skillGroups = [
+  {
+    title: "Languages",
+    skill: "Languages",
+    color: "butter",
+    tools: ["Java", "Python", "JavaScript"],
+  },
+  {
+    title: "Frontend",
+    skill: "Frontend Development",
+    color: "pink",
+    tools: ["React", "Next.js", "Tailwind"],
+  },
+  {
+    title: "Backend",
+    skill: "Backend Development",
+    color: "mint",
+    tools: ["Node.js", "Express", "Spring Boot"],
+  },
+  {
+    title: "Database",
+    skill: "Database",
+    color: "sky",
+    tools: ["PostgreSQL", "MongoDB", "Redis"],
+  },
+  {
+    title: "DevOps & Tools",
+    skill: "DevOps & Tools",
+    color: "lilac",
+    tools: ["Docker", "Git", "GitHub", "VS Code"],
+  },
+  {
+    title: "Extras",
+    skill: "UI/UX",
+    color: "peach",
+    tools: ["Figma", "Linux", "Cloud", "More"],
+  },
+];
 
 const skillDescriptions = {
-  "Frontend Development": {
-    icon: "code",
-    experience: "I build storefronts that make it easy to browse and shop.",
-    topics: ["Storefronts", "Product browsing", "Checkout"],
-    proficiency: "Production storefront work",
-    project: "Vastramaya",
-    example: "I built the product catalog, cart, and checkout.",
+  Languages: {
+    doodle: "terminal",
+    experience: "I use JavaScript to make the pages I build interactive.",
+    topics: ["JavaScript", "Events", "App logic"],
+    proficiency: "Interactive frontend work",
+    project: "This portfolio",
+    example: "I made the compliment button pick a message and clear it after a few seconds.",
   },
-  "Backend Development": {
-    icon: "database",
-    experience: "I work out how an app should run behind the scenes.",
-    topics: ["APIs", "Databases", "App architecture"],
-    proficiency: "End-to-end app builds",
-    project: "Saathi",
-    example: "I designed the API and built the backend.",
+  Java: {
+    Icon: Coffee,
+    experience: "Java’s types and classes help give larger programs some structure.",
+    topics: ["Classes", "Interfaces", "Collections"],
+    focus: "Object-oriented programming",
+    example: "A library app can model books, readers, and loans as separate classes.",
   },
-  React: {
-    icon: "branch",
-    experience: "I use React to make sites easier to use on a phone.",
-    topics: ["Components", "Responsive UI", "Accessibility"],
-    proficiency: "My main frontend tool",
-    project: "Rashtra Bharti Public Inter College",
-    example: "I rebuilt the school site with a more responsive layout.",
+  Python: {
+    mark: "Py",
+    experience: "Python is handy for automating repetitive work and tidying data.",
+    topics: ["Scripts", "Data", "Automation"],
+    focus: "Scripting and data cleanup",
+    example: "A small script can clean up a CSV before it goes into an app.",
   },
   JavaScript: {
-    icon: "terminal",
+    mark: "JS",
     experience: "I use JavaScript to make pages respond to what people do.",
     topics: ["Events", "UI state", "Local storage"],
     proficiency: "Interactive frontend work",
     project: "This portfolio",
     example: "I made the mood picker switch palettes and remember your choice.",
   },
+  "Frontend Development": {
+    doodle: "code",
+    experience: "I build storefronts that make it easy to browse and shop.",
+    topics: ["Storefronts", "Product browsing", "Checkout"],
+    proficiency: "Production storefront work",
+    project: "Vastramaya",
+    example: "I built the product catalog, cart, and checkout.",
+  },
+  React: {
+    Icon: Atom,
+    experience: "I use React to make sites easier to use on a phone.",
+    topics: ["Components", "Responsive UI", "Accessibility"],
+    proficiency: "My main frontend tool",
+    project: "Rashtra Bharti Public Inter College",
+    example: "I rebuilt the school site with a more responsive layout.",
+  },
+  "Next.js": {
+    mark: "N",
+    experience: "I use Next.js to build React apps with multiple pages.",
+    topics: ["React", "Routing", "Web apps"],
+    proficiency: "Full-stack project work",
+    project: "Saathi",
+    example: "I used Next.js in the web stack for Saathi.",
+  },
+  Tailwind: {
+    Icon: Waves,
+    experience: "I use Tailwind utilities to style components across screen sizes.",
+    topics: ["Utilities", "Breakpoints", "Theme tokens"],
+    proficiency: "Responsive interfaces",
+    project: "This portfolio",
+    example: "I used Tailwind to make these paper cards wrap as the screen narrows.",
+  },
+  "Backend Development": {
+    doodle: "database",
+    experience: "I work out how an app should run behind the scenes.",
+    topics: ["APIs", "Databases", "App architecture"],
+    proficiency: "End-to-end app builds",
+    project: "Saathi",
+    example: "I designed the API and built the backend.",
+  },
   "Node.js": {
-    icon: "chip",
+    Icon: Box,
     experience: "I use Node.js and Express for server-side integrations.",
     topics: ["Express", "Webhooks", "Payments"],
     proficiency: "Production integrations",
     project: "Vastramaya",
     example: "I handled Razorpay payment webhooks.",
   },
+  Express: {
+    mark: "ex",
+    experience: "I use Express to organize the routes and logic in a Node.js API.",
+    topics: ["Routing", "Middleware", "APIs"],
+    proficiency: "Full-stack backends",
+    project: "Vastramaya",
+    example: "I used Express in the backend for the store’s catalog and checkout.",
+  },
+  "Spring Boot": {
+    Icon: Sprout,
+    experience: "Spring Boot gives Java apps a starting point for building HTTP services.",
+    topics: ["Java", "REST APIs", "Services"],
+    focus: "Java backend services",
+    example: "A shop API can look up products and validate new orders.",
+  },
+  Database: {
+    doodle: "database",
+    experience: "I use SQL to keep the moving parts of an app organized.",
+    topics: ["PostgreSQL", "Supabase", "Data modeling"],
+    proficiency: "Full-stack project work",
+    project: "Vastramaya",
+    example: "I used PostgreSQL and Supabase for the store’s backend.",
+  },
+  PostgreSQL: {
+    mark: "Pg",
+    experience: "I use PostgreSQL when the data has clear relationships.",
+    topics: ["SQL", "Tables", "Relationships"],
+    proficiency: "Relational databases",
+    project: "Vastramaya",
+    example: "I used PostgreSQL with Supabase for the store’s backend.",
+  },
+  MongoDB: {
+    Icon: Leaf,
+    experience: "I use MongoDB for projects that store data as documents.",
+    topics: ["Documents", "Collections", "Queries"],
+    proficiency: "Full-stack project work",
+    project: "Management systems",
+    example: "I used MongoDB in the stack for school and restaurant management systems.",
+  },
+  Redis: {
+    Icon: Layers,
+    experience: "Redis keeps short-lived data close at hand for quick lookups.",
+    topics: ["Caching", "Keys", "Expiry"],
+    focus: "In-memory data",
+    example: "A store can cache a popular product list for a short time.",
+  },
+  "DevOps & Tools": {
+    doodle: "terminal",
+    experience: "I take projects from my local setup to a live deployment.",
+    topics: ["Git", "Docker", "Deployment"],
+    proficiency: "Production deployments",
+    project: "Vastramaya",
+    example: "I shipped the storefront, checkout, and admin tools as a live platform.",
+  },
+  Docker: {
+    Icon: Container,
+    experience: "Docker packages an app and its dependencies into a repeatable setup.",
+    topics: ["Containers", "Images", "Local setup"],
+    focus: "Consistent app environments",
+    example: "A container can run the same database setup on each developer’s machine.",
+  },
+  Git: {
+    doodle: "branch",
+    experience: "I use Git to track edits and keep work organized in branches.",
+    topics: ["Branches", "Commits", "Diffs"],
+    proficiency: "Project version control",
+    project: "This portfolio",
+    example: "I used Git to track changes to the layout and components.",
+  },
+  GitHub: {
+    doodle: "gitHub",
+    experience: "I use GitHub to keep my code and its history in one place.",
+    topics: ["Repositories", "Branches", "Reviews"],
+    proficiency: "Project source hosting",
+    project: "This portfolio",
+    example: "I keep the portfolio’s source code and commit history on GitHub.",
+  },
+  "VS Code": {
+    doodle: "vsCode",
+    experience: "VS Code puts the editor, file search, and project terminal together.",
+    topics: ["Editor", "Terminal", "Debugging"],
+    focus: "Day-to-day development",
+    example: "A JSX edit and a build check can happen in the same workspace.",
+  },
   "UI/UX": {
-    icon: "pen",
+    doodle: "pen",
     experience: "I think through what someone needs at each step.",
     topics: ["Figma", "Wireframes", "User flows"],
     proficiency: "Freelance design work",
     project: "Vastramaya",
     example: "I worked out the shopping flow from browsing to checkout.",
   },
+  Figma: {
+    Icon: Figma,
+    experience: "I use Figma to sketch screens and think through how they connect.",
+    topics: ["Wireframes", "Layouts", "Prototypes"],
+    proficiency: "Design and wireframing",
+    example: "A clickable prototype can try out a checkout flow before it’s built.",
+  },
+  Linux: {
+    mark: "🐧",
+    experience: "The Linux terminal is handy for managing files and running dev tools.",
+    topics: ["Shell", "Files", "Permissions"],
+    focus: "Command-line workflows",
+    example: "Shell commands can check permissions and run a project’s build.",
+  },
+  Cloud: {
+    Icon: Cloud,
+    experience: "I use hosted environments to put full-stack apps online.",
+    topics: ["Hosting", "Deployment", "Configuration"],
+    proficiency: "Live deployments",
+    project: "Vastramaya",
+    example: "I deployed the full-stack store as a live site.",
+  },
+  More: {
+    Icon: Star,
+    experience: "I like trying little tools and techniques when an idea calls for them.",
+    topics: ["Motion", "Doodles", "Prototypes"],
+    proficiency: "Creative experiments",
+    project: "This portfolio",
+    example: "I used Motion to draw the arrow between the skill notes and this card.",
+  },
   "Creative Development": {
-    icon: "loop",
+    doodle: "loop",
     experience: "I like adding little surprises to a page.",
     topics: ["Motion", "Micro-interactions", "Cursor effects"],
     proficiency: "Interactive portfolio work",
@@ -64,15 +257,16 @@ const skillDescriptions = {
   },
 };
 
-function SkillDescription({ name, color }) {
-  const { icon, experience, topics, proficiency, project, example } = skillDescriptions[name];
+function SkillDescription({ name }) {
+  const skill = skillDescriptions[name];
+  const { experience, topics, focus, proficiency, project, example } = skill;
 
   return (
     <div className="grid gap-3 sm:gap-4 md:@min-[21rem]/skill-card:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div>
         <div className="flex items-center gap-3">
-          <span className={`sketch grid size-10 shrink-0 -rotate-3 place-items-center ${color}`}>
-            <TechDoodle name={icon} className="size-7 text-ink" />
+          <span className="sketch grid size-10 shrink-0 -rotate-3 place-items-center bg-(--stack-color) font-marker text-xl font-bold text-ink">
+            <SkillMark skill={skill} />
           </span>
           <h4 className="font-marker text-2xl leading-none font-bold text-ink">{name}</h4>
         </div>
@@ -90,21 +284,25 @@ function SkillDescription({ name, color }) {
       </div>
       <div className="space-y-3 border-t border-dashed border-ink/25 pt-3 md:@min-[21rem]/skill-card:border-t-0 md:@min-[21rem]/skill-card:border-l md:@min-[21rem]/skill-card:pt-0 md:@min-[21rem]/skill-card:pl-4">
         <div>
-          <h5 className="font-marker text-xl leading-tight font-bold text-ink">proficiency</h5>
+          <h5 className="font-marker text-xl leading-tight font-bold text-ink">
+            {proficiency ? "proficiency" : "focus"}
+          </h5>
           <p className="mt-1 inline-block border-b-2 border-primary/45 pb-0.5 text-sm text-ink-soft">
-            {proficiency}
+            {proficiency ?? focus}
           </p>
         </div>
         <div>
           <h5 className="font-marker text-xl leading-tight font-bold text-ink">
-            where i’ve used it
+            {project ? "where i’ve used it" : "where it fits"}
           </h5>
-          <p className="mt-1 flex items-baseline gap-1.5 font-marker text-lg leading-tight font-bold text-ink">
-            <span aria-hidden="true" className="text-primary">
-              ↳
-            </span>
-            {project}
-          </p>
+          {project && (
+            <p className="mt-1 flex items-baseline gap-1.5 font-marker text-lg leading-tight font-bold text-ink">
+              <span aria-hidden="true" className="text-primary">
+                ↳
+              </span>
+              {project}
+            </p>
+          )}
           <p className="mt-1 text-sm leading-relaxed text-ink-soft">{example}</p>
         </div>
       </div>
@@ -112,24 +310,71 @@ function SkillDescription({ name, color }) {
   );
 }
 
-function getArrowPaths(bounds, card, heading, tags, activeIndex) {
-  const tag = tags[activeIndex];
-  const rowsAbove = tags.filter((other) => other.bottom <= tag.top);
-  const startX = tag.left + tag.width / 2 - bounds.left;
-  const startY = tag.top - bounds.top - 3;
+function SkillMark({ skill }) {
+  const { Icon, doodle, mark } = skill;
+  if (Icon) return <Icon aria-hidden="true" className="size-6" strokeWidth={1.65} />;
+  if (doodle) return <TechDoodle name={doodle} className="size-7" />;
+  return <span aria-hidden="true">{mark}</span>;
+}
+
+function SkillGroupCard({ group, active, className, buttonProps }) {
+  return (
+    <li
+      data-skill-group
+      data-active={active}
+      style={{ "--stack-color": `var(--pastel-${group.color})` }}
+      className={`paper grain min-w-0 bg-(--stack-color)/25 p-4 shadow-[5px_6px_0_var(--stack-color)] data-[active=true]:border-primary data-[active=true]:bg-(--stack-color)/55 xl:p-5 ${className}`}
+    >
+      <h4 className="font-display text-lg text-ink lg:text-xl">
+        <button
+          {...buttonProps(group.skill)}
+          className="flex min-h-9 w-full cursor-pointer items-baseline justify-between gap-2 text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          {group.title}
+          <span aria-hidden="true" className="font-marker text-xl text-primary">
+            ↗
+          </span>
+        </button>
+      </h4>
+      <ul className="mt-2 flex flex-wrap items-start gap-x-2.5 gap-y-3 md:gap-x-1.5 xl:gap-x-2.5">
+        {group.tools.map((name) => (
+          <li key={name} className="min-w-0">
+            <button
+              {...buttonProps(name)}
+              className="group flex min-w-11 cursor-pointer flex-col items-center gap-1.5 text-center outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <span className="sketch grid size-11 place-items-center bg-(--stack-color) font-marker text-2xl leading-none font-bold text-ink group-hover:border-primary group-aria-pressed:border-primary group-aria-pressed:bg-card group-aria-pressed:shadow-[2px_3px_0_var(--primary)] xl:size-12">
+                <SkillMark skill={skillDescriptions[name]} />
+              </span>
+              <span className="font-marker text-base leading-tight font-bold text-ink-soft group-hover:text-ink group-aria-pressed:text-ink">
+                {name}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
+
+function getArrowPaths(bounds, card, heading, groups, activeIndex) {
+  const group = groups[activeIndex];
+  const rowsAbove = groups.filter((other) => other.bottom <= group.top);
+  const startX = group.left + group.width / 2 - bounds.left;
+  const startY = group.top - bounds.top - 5;
   const endX =
     Math.min(
       card.right - 32,
-      Math.max(card.left + card.width * 0.45, heading.right + 36, tag.left),
+      Math.max(card.left + card.width * 0.45, heading.right + 36, group.left),
     ) - bounds.left;
   const endY = card.bottom - bounds.top + 7;
   const headingGapY = heading.bottom - bounds.top + 8;
   let shaft = `M ${startX} ${startY}`;
 
-  // Wrapped tags reach the card around the rows above them, through the gap between rows.
+  // Lower notes reach the detail card around the rows above them.
   if (rowsAbove.length) {
-    const laneX = Math.max(endX + 14, ...rowsAbove.map((row) => row.right - bounds.left + 8));
-    const rowGapY = (tag.top + Math.max(...rowsAbove.map((row) => row.bottom))) / 2 - bounds.top;
+    const laneX = Math.max(endX + 14, ...rowsAbove.map((row) => row.right - bounds.left + 10));
+    const rowGapY = (group.top + Math.max(...rowsAbove.map((row) => row.bottom))) / 2 - bounds.top;
     shaft += ` C ${startX} ${rowGapY}, ${laneX - 24} ${rowGapY}, ${laneX - 10} ${rowGapY}
       Q ${laneX} ${rowGapY}, ${laneX} ${rowGapY - 10}
       C ${laneX} ${rowGapY - 21}, ${laneX} ${headingGapY + 12}, ${laneX} ${headingGapY}
@@ -147,23 +392,24 @@ function getArrowPaths(bounds, card, heading, tags, activeIndex) {
   };
 }
 
-function SkillArrow({ activeIndex, draw, cardRef, headingRef, tagsRef }) {
+function SkillArrow({ activeSkill, draw, cardRef, headingRef, groupsRef }) {
   const svgRef = useRef(null);
   const [paths, setPaths] = useState(null);
-  const reduceMotion = useReducedMotion();
 
   useLayoutEffect(() => {
     const svg = svgRef.current;
     const card = cardRef.current;
     const heading = headingRef.current;
-    const tags = [...tagsRef.current.querySelectorAll("button")];
+    const grid = groupsRef.current;
+    const groups = [...grid.querySelectorAll("[data-skill-group]")];
+    const activeIndex = groups.findIndex((group) => group.dataset.active === "true");
     const measure = () => {
       setPaths(
         getArrowPaths(
           svg.getBoundingClientRect(),
           card.getBoundingClientRect(),
           heading.getBoundingClientRect(),
-          tags.map((tag) => tag.getBoundingClientRect()),
+          groups.map((group) => group.getBoundingClientRect()),
           activeIndex,
         ),
       );
@@ -171,11 +417,9 @@ function SkillArrow({ activeIndex, draw, cardRef, headingRef, tagsRef }) {
 
     measure();
     const observer = new ResizeObserver(measure);
-    [svg, card, heading, tagsRef.current, ...tags].forEach((element) => observer.observe(element));
+    [svg, card, heading, grid, ...groups].forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, [activeIndex, cardRef, headingRef, tagsRef]);
-
-  const animateDraw = draw && !reduceMotion;
+  }, [activeSkill, cardRef, headingRef, groupsRef]);
 
   return (
     <svg
@@ -189,16 +433,16 @@ function SkillArrow({ activeIndex, draw, cardRef, headingRef, tagsRef }) {
       strokeLinejoin="round"
     >
       {paths && (
-        <g key={activeIndex}>
+        <g key={activeSkill}>
           <motion.path
             d={paths.shaft}
-            initial={animateDraw ? { pathLength: 0 } : false}
+            initial={draw ? { pathLength: 0 } : false}
             animate={{ pathLength: 1 }}
             transition={{ duration: 0.48, ease: "easeInOut" }}
           />
           <motion.path
             d={paths.tip}
-            initial={animateDraw ? { pathLength: 0 } : false}
+            initial={draw ? { pathLength: 0 } : false}
             animate={{ pathLength: 1 }}
             transition={{ duration: 0.14, delay: 0.44 }}
           />
@@ -210,14 +454,37 @@ function SkillArrow({ activeIndex, draw, cardRef, headingRef, tagsRef }) {
 
 export function About() {
   const [selection, setSelection] = useState(null);
-  const activeIndex = selection ?? 0;
+  const activeSkill = selection ?? defaultSkill;
+  const activeGroup = skillGroups.find(
+    (group) => group.skill === activeSkill || group.tools.includes(activeSkill),
+  );
+  const reduceMotion = useReducedMotion();
   const detailsId = useId();
   const cardRef = useRef(null);
   const headingRef = useRef(null);
-  const tagsRef = useRef(null);
-  const selectSkill = (index) => {
-    setSelection((previous) => ((previous ?? 0) === index ? previous : index));
+  const groupsRef = useRef(null);
+
+  const selectSkill = (name) => {
+    setSelection((previous) => ((previous ?? defaultSkill) === name ? previous : name));
   };
+
+  const buttonProps = (name) => ({
+    type: "button",
+    "aria-pressed": name === activeSkill,
+    "aria-controls": detailsId,
+    onPointerEnter: (event) => {
+      if (event.pointerType !== "touch") selectSkill(name);
+    },
+    onFocus: () => selectSkill(name),
+    onClick: () => {
+      selectSkill(name);
+      const card = cardRef.current;
+      const { top, bottom } = card.getBoundingClientRect();
+      if (top < 96 || bottom > window.innerHeight) {
+        card.scrollIntoView({ block: "start", behavior: reduceMotion ? "instant" : "smooth" });
+      }
+    },
+  });
 
   return (
     <section id="about" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-24">
@@ -246,7 +513,8 @@ export function About() {
 
           <div
             ref={cardRef}
-            className="paper grain @container/skill-card overflow-hidden bg-secondary/35 md:col-span-2"
+            style={{ "--stack-color": `var(--pastel-${activeGroup?.color ?? "butter"})` }}
+            className="paper grain @container/skill-card scroll-mt-24 overflow-hidden bg-secondary/35 md:col-span-2"
           >
             <div className="flex items-center gap-3 border-b border-dashed border-ink/25 bg-secondary/65 px-4 py-2.5 sm:px-5 sm:py-3">
               <span aria-hidden="true" className="sketch size-3 -rotate-6 bg-primary/50" />
@@ -255,16 +523,13 @@ export function About() {
             </div>
             <div id={detailsId} className="grid p-4 sm:p-5">
               {/* Reserve enough room for every entry at the current card width. */}
-              {skills.map(({ name }, index) => (
+              {Object.keys(skillDescriptions).map((name) => (
                 <div key={name} aria-hidden="true" className="invisible col-start-1 row-start-1">
-                  <SkillDescription name={name} color={noteColors[index % 4]} />
+                  <SkillDescription name={name} />
                 </div>
               ))}
               <div aria-live="polite" aria-atomic="true" className="col-start-1 row-start-1">
-                <SkillDescription
-                  name={skills[activeIndex].name}
-                  color={noteColors[activeIndex % 4]}
-                />
+                <SkillDescription name={activeSkill} />
               </div>
             </div>
           </div>
@@ -276,35 +541,52 @@ export function About() {
             <h3 className="text-2xl text-ink">things i&apos;m good at</h3>
             <Heart className="h-6 w-6 text-primary/70" />
           </div>
-          <ul ref={tagsRef} className="flex flex-wrap justify-center gap-2.5 sm:gap-3 md:px-5">
-            {skills.map(({ name }, index) => (
-              <li key={name}>
-                <button
-                  type="button"
-                  aria-pressed={index === activeIndex}
-                  aria-controls={detailsId}
-                  onPointerEnter={(event) => {
-                    if (event.pointerType !== "touch") selectSkill(index);
-                  }}
-                  onFocus={() => selectSkill(index)}
-                  onClick={() => selectSkill(index)}
-                  className={`sketch min-h-11 cursor-pointer ${noteColors[index % 4]} px-3 py-1.5 font-marker text-lg text-ink outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring aria-pressed:border-primary aria-pressed:bg-primary/15 aria-pressed:shadow-[2px_3px_0_var(--primary)] sm:px-4`}
-                >
-                  {name}
-                </button>
-              </li>
+          <ul
+            ref={groupsRef}
+            className="grid gap-5 text-left min-[30rem]:grid-cols-2 md:grid-cols-3 md:px-4 lg:grid-cols-12 lg:gap-6"
+          >
+            {skillGroups.map((group, index) => (
+              <SkillGroupCard
+                key={group.title}
+                group={group}
+                active={activeGroup === group}
+                className={index < 4 ? "lg:col-span-3" : "lg:col-span-4"}
+                buttonProps={buttonProps}
+              />
             ))}
+            <li
+              data-skill-group
+              data-active={activeSkill === learningSkill}
+              className="sketch grain flex border-dashed bg-accent/45 data-[active=true]:border-primary data-[active=true]:bg-accent min-[30rem]:col-span-2 md:col-span-3 lg:col-span-4"
+            >
+              <button
+                {...buttonProps(learningSkill)}
+                className="relative flex w-full cursor-pointer items-center gap-4 p-5 pr-10 text-left text-ink outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring sm:p-6 sm:pr-12"
+              >
+                <span className="paper grid size-12 shrink-0 -rotate-6 place-items-center bg-card text-primary">
+                  <TechDoodle name="loop" className="h-6 w-8" />
+                </span>
+                <span className="font-display text-base leading-relaxed sm:text-lg">
+                  always exploring,
+                  <br className="hidden sm:block" /> always learning.
+                  <span className="mt-1 block font-marker text-lg leading-tight text-ink-soft">
+                    creative development <span aria-hidden="true">↗</span>
+                  </span>
+                </span>
+                <Star className="pointer-events-none absolute top-5 right-5 size-6 text-primary/60" />
+              </button>
+            </li>
           </ul>
           <p className="mt-8 font-marker text-lg text-ink-soft">
             currently somewhere in {profile.location}
           </p>
         </div>
         <SkillArrow
-          activeIndex={activeIndex}
-          draw={selection !== null}
+          activeSkill={activeSkill}
+          draw={selection !== null && !reduceMotion}
           cardRef={cardRef}
           headingRef={headingRef}
-          tagsRef={tagsRef}
+          groupsRef={groupsRef}
         />
       </div>
     </section>
