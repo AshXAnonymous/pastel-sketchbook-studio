@@ -1,12 +1,9 @@
-// ─────────────────────────────────────────────────────────────
 // ALL DEMO CONTENT LIVES HERE. Edit this file to make it yours.
-// ─────────────────────────────────────────────────────────────
-
 export const profile = {
   name: "ANSH VERMA",
   greeting: "Hey! I'm Ansh 👋",
   tagline: "creative developer • digital builder • curious creator",
-  
+
   intro:
     "I build fun, thoughtful, and beautiful digital experiences with code, creativity, and lots of curiosity.",
   portrait: "/placeholder-ansh-portrait.png",
