@@ -21,8 +21,8 @@ export const facts = [
 ];
 
 export const bio = [
-  "I'm a developer who thinks the internet should feel a little more handmade. I spend my days turning messy sketchbook ideas into things people can actually click.",
-  "Frontend is my playground, backend is my toolbox, and design is the reason I keep redoing things at 2am. This whole page is demo content — swap it out and make it yours.",
+  "I’m Ansh, an IT student and freelance developer who thinks the internet should feel a little more handmade. I like taking ideas from my sketchbook into the browser and building things people can actually use, from a saree storefront for Vastramaya to mood check-ins for Saathi, a wellness app I’m building with friends.",
+  "Frontend is where I play with ideas, backend is where I make them work, and design is why I’m still nudging things a few pixels at 2 a.m.",
 ];
 
 export const skills = [
