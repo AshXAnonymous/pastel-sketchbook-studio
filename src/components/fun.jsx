@@ -1,5 +1,5 @@
-import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { compliments, moods } from "@/data/portfolio";
 
 export function MoodSwitcher() {
@@ -83,26 +83,61 @@ export function ComplimentButton() {
 
 export function BackToTop() {
   const [show, setShow] = useState(false);
+  const [flight, setFlight] = useState(null);
+  const balloonRef = useRef(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 600);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const scrollToTop = () => {
+    if (!reduceMotion) {
+      const { left, top, width, height } = balloonRef.current.getBoundingClientRect();
+      setFlight({ left: left + width / 2, top: top + height / 2 });
+    }
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+  };
+
+  if (flight) {
+    return (
+      <motion.span
+        aria-hidden="true"
+        className="pointer-events-none fixed z-[60] -translate-x-1/2 -translate-y-1/2 text-2xl"
+        style={flight}
+        animate={{
+          x: [0, -16, 6, -10],
+          y: -flight.top - 24,
+          rotate: [0, -12, 7, -4],
+          opacity: [1, 1, 1, 1, 0],
+        }}
+        transition={{ duration: 1.1, ease: "easeInOut" }}
+        onAnimationComplete={() => setFlight(null)}
+      >
+        🎈
+      </motion.span>
+    );
+  }
 
   if (!show) return null;
 
   return (
     <motion.button
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: [0, -8, 0] }}
+      type="button"
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+      animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: [0, -8, 0] }}
       transition={{ y: { duration: 3, repeat: Infinity, ease: "easeInOut" } }}
-      whileHover={{ scale: 1.12, rotate: -8 }}
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      whileHover={reduceMotion ? undefined : { scale: 1.12, rotate: -8 }}
+      onClick={scrollToTop}
       aria-label="back to top"
       className="sketch fixed bottom-5 right-4 z-40 bg-sky/80 px-4 py-3 text-2xl shadow-[3px_4px_0_rgba(0,0,0,0.12)]"
     >
-      🎈
+      <span ref={balloonRef} aria-hidden="true" className="block">
+        🎈
+      </span>
     </motion.button>
   );
 }
