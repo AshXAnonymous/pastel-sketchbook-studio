@@ -129,12 +129,13 @@ function Timeline() {
       </h3>
       <div className="relative mx-auto max-w-3xl">
         <svg
+          aria-hidden="true"
           viewBox="0 0 20 100"
           preserveAspectRatio="none"
-          className="absolute left-4 top-0 h-full w-6 text-primary/50 sm:left-1/2 sm:-translate-x-1/2"
+          className="pointer-events-none absolute left-4 top-0 h-full w-6 -translate-x-1/2 text-primary/50 sm:left-1/2"
         >
           <motion.path
-            d="M10 0 C 2 15, 18 30, 10 45 S 2 75, 10 100"
+            d="M10 0 C 7 15, 13 30, 10 45 S 7 75, 10 100"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.2"
@@ -149,28 +150,28 @@ function Timeline() {
 
         <ol className="space-y-8">
           {experience.map((e, i) => (
-            <motion.li
-              key={e.role}
-              initial={{ opacity: 0, x: i % 2 ? 30 : -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ delay: 0.1 * i }}
-              className={`relative pl-14 sm:w-1/2 sm:pl-0 ${
-                i % 2 ? "sm:ml-auto sm:pl-12" : "sm:pr-12 sm:text-right"
-              }`}
-            >
+            <li key={e.role} className="relative">
               <span
-                className={`absolute left-2 top-6 h-4 w-4 rounded-full border-2 border-ink/50 bg-butter sm:left-auto ${
-                  i % 2 ? "sm:-left-2" : "sm:-right-2"
-                }`}
+                aria-hidden="true"
+                className="absolute left-4 top-6 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-ink/50 bg-butter sm:left-1/2"
               />
-              <div className="paper bg-card p-5">
-                <p className="font-marker text-lg text-primary">{e.date}</p>
-                <h4 className="mt-1 text-xl text-ink">{e.role}</h4>
-                <p className="font-marker text-lg text-ink-soft">{e.company}</p>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{e.description}</p>
-              </div>
-            </motion.li>
+              <motion.div
+                initial={{ opacity: 0, x: i % 2 ? 30 : -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ delay: 0.1 * i }}
+                className={`pl-14 sm:w-1/2 ${
+                  i % 2 ? "sm:ml-auto sm:pl-12" : "sm:pl-0 sm:pr-12 sm:text-right"
+                }`}
+              >
+                <div className="paper bg-card p-5">
+                  <p className="font-marker text-lg text-primary">{e.date}</p>
+                  <h4 className="mt-1 text-xl text-ink">{e.role}</h4>
+                  <p className="font-marker text-lg text-ink-soft">{e.company}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{e.description}</p>
+                </div>
+              </motion.div>
+            </li>
           ))}
         </ol>
       </div>
