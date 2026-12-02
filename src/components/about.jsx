@@ -46,12 +46,14 @@ const skillGroups = [
   },
 ];
 
+// The proficiency values are sample percentages and can be set from 0 to 100.
 const skillDescriptions = {
   Languages: {
     doodle: "terminal",
     experience: "I use JavaScript to make the pages I build interactive.",
     topics: ["JavaScript", "Events", "App logic"],
-    proficiency: "Interactive frontend work",
+    proficiency: 78,
+    focus: "Interactive frontend work",
     project: "This portfolio",
     example: "I made the compliment button pick a message and clear it after a few seconds.",
   },
@@ -59,6 +61,7 @@ const skillDescriptions = {
     Icon: Coffee,
     experience: "Java’s types and classes help give larger programs some structure.",
     topics: ["Classes", "Interfaces", "Collections"],
+    proficiency: 62,
     focus: "Object-oriented programming",
     example: "A library app can model books, readers, and loans as separate classes.",
   },
@@ -66,6 +69,7 @@ const skillDescriptions = {
     mark: "Py",
     experience: "Python is handy for automating repetitive work and tidying data.",
     topics: ["Scripts", "Data", "Automation"],
+    proficiency: 69,
     focus: "Scripting and data cleanup",
     example: "A small script can clean up a CSV before it goes into an app.",
   },
@@ -73,7 +77,8 @@ const skillDescriptions = {
     mark: "JS",
     experience: "I use JavaScript to make pages respond to what people do.",
     topics: ["Events", "UI state", "Local storage"],
-    proficiency: "Interactive frontend work",
+    proficiency: 91,
+    focus: "Interactive frontend work",
     project: "This portfolio",
     example: "I made the mood picker switch palettes and remember your choice.",
   },
@@ -81,7 +86,8 @@ const skillDescriptions = {
     doodle: "code",
     experience: "I build storefronts that make it easy to browse and shop.",
     topics: ["Storefronts", "Product browsing", "Checkout"],
-    proficiency: "Production storefront work",
+    proficiency: 90,
+    focus: "Production storefront work",
     project: "Vastramaya",
     example: "I built the product catalog, cart, and checkout.",
   },
@@ -89,7 +95,8 @@ const skillDescriptions = {
     Icon: Atom,
     experience: "I use React to make sites easier to use on a phone.",
     topics: ["Components", "Responsive UI", "Accessibility"],
-    proficiency: "My main frontend tool",
+    proficiency: 92,
+    focus: "My main frontend tool",
     project: "Rashtra Bharti Public Inter College",
     example: "I rebuilt the school site with a more responsive layout.",
   },
@@ -97,7 +104,8 @@ const skillDescriptions = {
     mark: "N",
     experience: "I use Next.js to build React apps with multiple pages.",
     topics: ["React", "Routing", "Web apps"],
-    proficiency: "Full-stack project work",
+    proficiency: 79,
+    focus: "Full-stack project work",
     project: "Saathi",
     example: "I used Next.js in the web stack for Saathi.",
   },
@@ -105,7 +113,8 @@ const skillDescriptions = {
     Icon: Waves,
     experience: "I use Tailwind utilities to style components across screen sizes.",
     topics: ["Utilities", "Breakpoints", "Theme tokens"],
-    proficiency: "Responsive interfaces",
+    proficiency: 85,
+    focus: "Responsive interfaces",
     project: "This portfolio",
     example: "I used Tailwind to make these paper cards wrap as the screen narrows.",
   },
@@ -113,7 +122,8 @@ const skillDescriptions = {
     doodle: "database",
     experience: "I work out how an app should run behind the scenes.",
     topics: ["APIs", "Databases", "App architecture"],
-    proficiency: "End-to-end app builds",
+    proficiency: 77,
+    focus: "End-to-end app builds",
     project: "Saathi",
     example: "I designed the API and built the backend.",
   },
@@ -121,7 +131,8 @@ const skillDescriptions = {
     Icon: Box,
     experience: "I use Node.js and Express for server-side integrations.",
     topics: ["Express", "Webhooks", "Payments"],
-    proficiency: "Production integrations",
+    proficiency: 83,
+    focus: "Production integrations",
     project: "Vastramaya",
     example: "I handled Razorpay payment webhooks.",
   },
@@ -129,7 +140,8 @@ const skillDescriptions = {
     mark: "ex",
     experience: "I use Express to organize the routes and logic in a Node.js API.",
     topics: ["Routing", "Middleware", "APIs"],
-    proficiency: "Full-stack backends",
+    proficiency: 80,
+    focus: "Full-stack backends",
     project: "Vastramaya",
     example: "I used Express in the backend for the store’s catalog and checkout.",
   },
@@ -137,6 +149,7 @@ const skillDescriptions = {
     Icon: Sprout,
     experience: "Spring Boot gives Java apps a starting point for building HTTP services.",
     topics: ["Java", "REST APIs", "Services"],
+    proficiency: 54,
     focus: "Java backend services",
     example: "A shop API can look up products and validate new orders.",
   },
@@ -144,7 +157,8 @@ const skillDescriptions = {
     doodle: "database",
     experience: "I use SQL to keep the moving parts of an app organized.",
     topics: ["PostgreSQL", "Supabase", "Data modeling"],
-    proficiency: "Full-stack project work",
+    proficiency: 76,
+    focus: "Full-stack project work",
     project: "Vastramaya",
     example: "I used PostgreSQL and Supabase for the store’s backend.",
   },
@@ -152,7 +166,8 @@ const skillDescriptions = {
     mark: "Pg",
     experience: "I use PostgreSQL when the data has clear relationships.",
     topics: ["SQL", "Tables", "Relationships"],
-    proficiency: "Relational databases",
+    proficiency: 78,
+    focus: "Relational databases",
     project: "Vastramaya",
     example: "I used PostgreSQL with Supabase for the store’s backend.",
   },
@@ -160,7 +175,8 @@ const skillDescriptions = {
     Icon: Leaf,
     experience: "I use MongoDB for projects that store data as documents.",
     topics: ["Documents", "Collections", "Queries"],
-    proficiency: "Full-stack project work",
+    proficiency: 74,
+    focus: "Full-stack project work",
     project: "Management systems",
     example: "I used MongoDB in the stack for school and restaurant management systems.",
   },
@@ -168,6 +184,7 @@ const skillDescriptions = {
     Icon: Layers,
     experience: "Redis keeps short-lived data close at hand for quick lookups.",
     topics: ["Caching", "Keys", "Expiry"],
+    proficiency: 49,
     focus: "In-memory data",
     example: "A store can cache a popular product list for a short time.",
   },
@@ -175,7 +192,8 @@ const skillDescriptions = {
     doodle: "terminal",
     experience: "I take projects from my local setup to a live deployment.",
     topics: ["Git", "Docker", "Deployment"],
-    proficiency: "Production deployments",
+    proficiency: 72,
+    focus: "Production deployments",
     project: "Vastramaya",
     example: "I shipped the storefront, checkout, and admin tools as a live platform.",
   },
@@ -183,6 +201,7 @@ const skillDescriptions = {
     Icon: Container,
     experience: "Docker packages an app and its dependencies into a repeatable setup.",
     topics: ["Containers", "Images", "Local setup"],
+    proficiency: 64,
     focus: "Consistent app environments",
     example: "A container can run the same database setup on each developer’s machine.",
   },
@@ -190,7 +209,8 @@ const skillDescriptions = {
     doodle: "branch",
     experience: "I use Git to track edits and keep work organized in branches.",
     topics: ["Branches", "Commits", "Diffs"],
-    proficiency: "Project version control",
+    proficiency: 89,
+    focus: "Project version control",
     project: "This portfolio",
     example: "I used Git to track changes to the layout and components.",
   },
@@ -198,7 +218,8 @@ const skillDescriptions = {
     doodle: "gitHub",
     experience: "I use GitHub to keep my code and its history in one place.",
     topics: ["Repositories", "Branches", "Reviews"],
-    proficiency: "Project source hosting",
+    proficiency: 84,
+    focus: "Project source hosting",
     project: "This portfolio",
     example: "I keep the portfolio’s source code and commit history on GitHub.",
   },
@@ -206,6 +227,7 @@ const skillDescriptions = {
     doodle: "vsCode",
     experience: "VS Code puts the editor, file search, and project terminal together.",
     topics: ["Editor", "Terminal", "Debugging"],
+    proficiency: 93,
     focus: "Day-to-day development",
     example: "A JSX edit and a build check can happen in the same workspace.",
   },
@@ -213,7 +235,8 @@ const skillDescriptions = {
     doodle: "pen",
     experience: "I think through what someone needs at each step.",
     topics: ["Figma", "Wireframes", "User flows"],
-    proficiency: "Freelance design work",
+    proficiency: 81,
+    focus: "Freelance design work",
     project: "Vastramaya",
     example: "I worked out the shopping flow from browsing to checkout.",
   },
@@ -221,13 +244,15 @@ const skillDescriptions = {
     Icon: Figma,
     experience: "I use Figma to sketch screens and think through how they connect.",
     topics: ["Wireframes", "Layouts", "Prototypes"],
-    proficiency: "Design and wireframing",
+    proficiency: 75,
+    focus: "Design and wireframing",
     example: "A clickable prototype can try out a checkout flow before it’s built.",
   },
   Linux: {
     mark: "🐧",
     experience: "The Linux terminal is handy for managing files and running dev tools.",
     topics: ["Shell", "Files", "Permissions"],
+    proficiency: 66,
     focus: "Command-line workflows",
     example: "Shell commands can check permissions and run a project’s build.",
   },
@@ -235,7 +260,8 @@ const skillDescriptions = {
     Icon: Cloud,
     experience: "I use hosted environments to put full-stack apps online.",
     topics: ["Hosting", "Deployment", "Configuration"],
-    proficiency: "Live deployments",
+    proficiency: 65,
+    focus: "Live deployments",
     project: "Vastramaya",
     example: "I deployed the full-stack store as a live site.",
   },
@@ -243,7 +269,8 @@ const skillDescriptions = {
     Icon: Star,
     experience: "I like trying little tools and techniques when an idea calls for them.",
     topics: ["Motion", "Doodles", "Prototypes"],
-    proficiency: "Creative experiments",
+    proficiency: 70,
+    focus: "Creative experiments",
     project: "This portfolio",
     example: "I used Motion to draw the arrow between the skill notes and this card.",
   },
@@ -251,7 +278,8 @@ const skillDescriptions = {
     doodle: "loop",
     experience: "I like adding little surprises to a page.",
     topics: ["Motion", "Micro-interactions", "Cursor effects"],
-    proficiency: "Interactive portfolio work",
+    proficiency: 87,
+    focus: "Interactive portfolio work",
     project: "This portfolio",
     example: "I made the cursor sparkle grow when you hover over links and buttons.",
   },
@@ -284,12 +312,30 @@ function SkillDescription({ name }) {
       </div>
       <div className="space-y-3 border-t border-dashed border-ink/25 pt-3 md:@min-[21rem]/skill-card:border-t-0 md:@min-[21rem]/skill-card:border-l md:@min-[21rem]/skill-card:pt-0 md:@min-[21rem]/skill-card:pl-4">
         <div>
-          <h5 className="font-marker text-xl leading-tight font-bold text-ink">
-            {proficiency ? "proficiency" : "focus"}
-          </h5>
-          <p className="mt-1 inline-block border-b-2 border-primary/45 pb-0.5 text-sm text-ink-soft">
-            {proficiency ?? focus}
-          </p>
+          <h5 className="font-marker text-xl leading-tight font-bold text-ink">proficiency</h5>
+          <div className="mt-1.5 flex items-center gap-2">
+            <div
+              role="meter"
+              aria-label={`${name} proficiency`}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={proficiency}
+              aria-valuetext={`${proficiency}%`}
+              className="sketch h-4 min-w-0 flex-1 overflow-hidden bg-card p-0.5"
+            >
+              <div
+                className="h-full rounded-full bg-primary/75 transition-[width] duration-300 ease-out motion-reduce:transition-none"
+                style={{ width: `${proficiency}%` }}
+              />
+            </div>
+            <span
+              aria-hidden="true"
+              className="w-9 shrink-0 text-right font-marker text-lg leading-none font-bold text-ink tabular-nums"
+            >
+              {proficiency}%
+            </span>
+          </div>
+          <p className="mt-1 text-sm text-ink-soft">{focus}</p>
         </div>
         <div>
           <h5 className="font-marker text-xl leading-tight font-bold text-ink">
@@ -495,10 +541,10 @@ export function About() {
       <div className="relative">
         <div className="grid gap-6 md:grid-cols-5 md:gap-8">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.3 }}
-            className="paper grain relative -rotate-1 bg-card p-7 md:col-span-3"
+            className="paper grain relative bg-card p-7 max-md:-rotate-1 md:col-span-3"
           >
             <h3 className="text-2xl text-ink">the story so far ✎</h3>
             {bio.map((p) => (
