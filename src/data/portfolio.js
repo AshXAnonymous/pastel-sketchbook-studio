@@ -1,6 +1,5 @@
 // ALL DEMO CONTENT LIVES HERE. Edit this file to make it yours.
 
-
 export const profile = {
   name: "ANSH VERMA",
   greeting: "Hey! I'm Ansh 👋",
@@ -86,30 +85,49 @@ export const projects = [
   },
 ];
 
-export const experience = [
+export const milestones = [
   {
-    role: "Creative Frontend Developer",
-    company: "Studio Pastel",
-    date: "2024 — now",
-    description: "Building playful marketing sites and interactive product pages for small brands.",
+    year: "2023",
+    color: "pink",
+    entries: [
+      {
+        title: "Freelance Full-Stack Developer",
+        organization: "Self-employed · Remote",
+        dates: [{ label: "Aug", dateTime: "2023-08" }, { label: "Present" }],
+        doodle: "terminal",
+        description:
+          "I’ve delivered full-stack development and UI/UX design for 20+ business clients. I built and launched Vastramaya, a live e-commerce platform with a product catalog, Razorpay checkout, and inventory tools.",
+      },
+    ],
   },
   {
-    role: "Full-Stack Developer",
-    company: "Bubblewrap Labs",
-    date: "2023 — 2024",
-    description: "Shipped dashboards, APIs and a design system used across four products.",
+    year: "2026",
+    color: "mint",
+    entries: [
+      {
+        title: "Web Developer Intern",
+        organization: "Rashtra Bharti Public Inter College",
+        dates: [
+          { label: "Jun 10", dateTime: "2026-06-10" },
+          { label: "Jul 11", dateTime: "2026-07-11" },
+        ],
+        doodle: "code",
+        description:
+          "I rebuilt the school’s web platform in React and improved accessibility and mobile responsiveness for 50+ monthly visitors.",
+      },
+    ],
   },
   {
-    role: "Frontend Intern",
-    company: "Tiny Tools Co.",
-    date: "2022 — 2023",
-    description: "Learned a lot, broke a little, fixed it, then documented all of it.",
-  },
-  {
-    role: "Started drawing on computers",
-    company: "My bedroom",
-    date: "2020",
-    description: "One HTML file, way too many colours, and absolutely no regrets.",
+    year: "2028",
+    color: "lilac",
+    entries: [
+      {
+        title: "B.Tech in Computer Science Engineering",
+        organization: "AKTU University",
+        dates: [{ label: "Expected" }],
+        doodle: "pen",
+      },
+    ],
   },
 ];
 
