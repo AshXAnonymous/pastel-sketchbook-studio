@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { milestones, projects } from "@/data/portfolio";
-import { Arrow, SectionTechDoodles, SectionTitle, Squiggle, Star, TechDoodle } from "./doodles";
+import { experience, projects } from "@/data/portfolio";
+import { Arrow, SectionTechDoodles, SectionTitle, Squiggle, Star } from "./doodles";
 
 const cardTints = ["bg-pink/60", "bg-sky/60", "bg-butter/60", "bg-mint/60"];
 
@@ -124,80 +124,57 @@ function Timeline() {
       className="relative mt-24 scroll-mt-28"
     >
       <SectionTechDoodles left="branch" right="chip" />
-      <h3 id="milestones-title" className="text-center text-3xl text-ink sm:text-4xl">
-        My Milestones
+      <h3 id="milestones-title" className="mb-12 text-center text-3xl text-ink">
+        the road here ✎
       </h3>
-      <Squiggle className="mx-auto mt-4 mb-10 h-3 w-36 text-primary/60" />
+      <div className="relative mx-auto max-w-3xl">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 100"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute left-4 top-0 h-full w-6 -translate-x-1/2 text-primary/50 sm:left-1/2"
+        >
+          <motion.path
+            d="M10 0 C 7 15, 13 30, 10 45 S 7 75, 10 100"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeDasharray="3 3"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 1.6, ease: "easeInOut" }}
+          />
+        </svg>
 
-      <ol className="mx-auto max-w-5xl" role="list">
-        {milestones.map(({ year, color, entries }) => (
-          <li
-            key={year}
-            style={{ "--milestone-color": `var(--pastel-${color})` }}
-            className="group relative grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-x-3 gap-y-3 not-last:pb-8 md:grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)] md:gap-x-0 md:not-last:pb-10"
-          >
-            <span
-              aria-hidden="true"
-              className="absolute inset-y-0 left-2.5 w-0.5 -translate-x-1/2 bg-primary/60 group-first:top-5 group-last:bottom-[calc(100%-1.25rem)] md:left-1/2"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute top-5 left-2.5 h-0.5 w-[1.375rem] -translate-y-1/2 bg-primary/60 md:left-1/2 md:w-14 md:-translate-x-1/2"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute top-5 left-2.5 z-10 size-4 -translate-1/2 rounded-full border-2 border-ink/65 bg-(--milestone-color) ring-2 ring-background md:left-1/2"
-            />
-
-            <h4 className="sketch relative col-start-2 row-start-1 flex h-10 min-w-18 -rotate-2 items-center justify-center justify-self-start bg-(--milestone-color) px-3 font-marker text-2xl leading-none font-bold text-ink shadow-[2px_3px_0_var(--border)] md:col-start-3 md:group-even:col-start-1 md:group-even:rotate-2 md:group-even:justify-self-end">
-              {year}
-            </h4>
-
-            <ol
-              className="paper grain col-start-2 row-start-2 min-w-0 divide-y divide-ink/15 p-4 sm:p-5 md:col-start-1 md:row-start-1 md:group-even:col-start-3"
-              role="list"
-            >
-              {entries.map(({ title, organization, dates, doodle, description }) => (
-                <li
-                  key={title}
-                  className="grid gap-x-2.5 gap-y-1.5 py-4 first:pt-0 last:pb-0 min-[420px]:grid-cols-[minmax(4.5rem,max-content)_minmax(0,1fr)] sm:gap-x-4"
-                >
-                  <p className="flex flex-wrap gap-x-1.5 font-marker text-lg leading-tight font-bold text-ink-soft min-[420px]:block min-[420px]:pt-0.5 min-[420px]:text-base">
-                    {dates.map(({ label, dateTime }, index) => (
-                      <span key={label} className="block whitespace-nowrap">
-                        {index > 0 && "– "}
-                        {dateTime ? <time dateTime={dateTime}>{label}</time> : label}
-                      </span>
-                    ))}
-                  </p>
-
-                  <div className="grid min-w-0 grid-cols-[0.625rem_minmax(0,1fr)_auto] items-start gap-x-2">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 size-2.5 rounded-full border border-ink/35 bg-(--milestone-color)"
-                    />
-                    <h5 className="font-display text-base leading-relaxed text-ink sm:text-lg">
-                      {title}
-                    </h5>
-                    <TechDoodle
-                      name={doodle}
-                      className="size-7 rotate-6 text-primary/80 sm:size-8"
-                    />
-                    <p className="col-span-2 col-start-2 mt-1 font-marker text-xl leading-tight text-ink-soft">
-                      {organization}
-                    </p>
-                    {description && (
-                      <p className="col-span-2 col-start-2 mt-2 text-sm leading-relaxed text-ink-soft">
-                        {description}
-                      </p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </li>
-        ))}
-      </ol>
+        <ol className="space-y-8">
+          {experience.map((e, i) => (
+            <li key={e.role} className="relative">
+              <span
+                aria-hidden="true"
+                className="absolute left-4 top-6 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-ink/50 bg-butter sm:left-1/2"
+              />
+              <motion.div
+                initial={{ opacity: 0, x: i % 2 ? 30 : -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ delay: 0.1 * i }}
+                className={`pl-14 sm:w-1/2 ${
+                  i % 2 ? "sm:ml-auto sm:pl-12" : "sm:pl-0 sm:pr-12 sm:text-right"
+                }`}
+              >
+                <div className="paper bg-card p-5">
+                  <p className="font-marker text-lg text-primary">{e.date}</p>
+                  <h4 className="mt-1 text-xl text-ink">{e.role}</h4>
+                  <p className="font-marker text-lg text-ink-soft">{e.company}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{e.description}</p>
+                </div>
+              </motion.div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

@@ -1,16 +1,14 @@
-// ALL DEMO CONTENT LIVES HERE. Edit this file to make it yours.
-
 export const profile = {
+  
   name: "ANSH VERMA",
   greeting: "Hey! I'm Ansh 👋",
   tagline: "creative developer • digital builder • curious creator",
-
   intro:
-    "I build fun, thoughtful, and beautiful digital experiences with code, creativity, and lots of curiosity.",
+   "I build fun, thoughtful, and beautiful digital experiences with code, creativity, and lots of curiosity.",
   portrait: "/placeholder-ansh-portrait.png",
   email: "vermaansh30122005@gmail.com",
   location: "somewhere on the internet ☁",
-};
+}; 
 
 export const facts = [
   { label: "based in", value: "India 📍" },
@@ -20,7 +18,7 @@ export const facts = [
 ];
 
 export const bio = [
-  "I’m Ansh, an IT student and freelance developer who thinks the internet should feel a little more handmade. I like taking ideas from my sketchbook into the browser and building things people can actually use, from a saree storefront for Vastramaya to mood check-ins for Saathi, a wellness app I’m building with friends.",
+ "I’m Ansh, an IT student and freelance developer who thinks the internet should feel a little more handmade. I like taking ideas from my sketchbook into the browser and building things people can actually use, from a saree storefront for Vastramaya to mood check-ins for Saathi, a wellness app I’m building with friends.",
   "Frontend is where I play with ideas, backend is where I make them work, and design is why I’m still nudging things a few pixels at 2 a.m.",
 ];
 
@@ -85,49 +83,30 @@ export const projects = [
   },
 ];
 
-export const milestones = [
+export const experience = [
   {
-    year: "2023",
-    color: "pink",
-    entries: [
-      {
-        title: "Freelance Full-Stack Developer",
-        organization: "Self-employed · Remote",
-        dates: [{ label: "Aug", dateTime: "2023-08" }, { label: "Present" }],
-        doodle: "terminal",
-        description:
-          "I’ve delivered full-stack development and UI/UX design for 20+ business clients. I built and launched Vastramaya, a live e-commerce platform with a product catalog, Razorpay checkout, and inventory tools.",
-      },
-    ],
+    role: "Creative Frontend Developer",
+    company: "Studio Pastel",
+    date: "2024 — now",
+    description: "Building playful marketing sites and interactive product pages for small brands.",
   },
   {
-    year: "2026",
-    color: "mint",
-    entries: [
-      {
-        title: "Web Developer Intern",
-        organization: "Rashtra Bharti Public Inter College",
-        dates: [
-          { label: "Jun 10", dateTime: "2026-06-10" },
-          { label: "Jul 11", dateTime: "2026-07-11" },
-        ],
-        doodle: "code",
-        description:
-          "I rebuilt the school’s web platform in React and improved accessibility and mobile responsiveness for 50+ monthly visitors.",
-      },
-    ],
+    role: "Full-Stack Developer",
+    company: "Bubblewrap Labs",
+    date: "2023 — 2024",
+    description: "Shipped dashboards, APIs and a design system used across four products.",
   },
   {
-    year: "2028",
-    color: "lilac",
-    entries: [
-      {
-        title: "B.Tech in Computer Science Engineering",
-        organization: "AKTU University",
-        dates: [{ label: "Expected" }],
-        doodle: "pen",
-      },
-    ],
+    role: "Frontend Intern",
+    company: "Tiny Tools Co.",
+    date: "2022 — 2023",
+    description: "Learned a lot, broke a little, fixed it, then documented all of it.",
+  },
+  {
+    role: "Started drawing on computers",
+    company: "My bedroom",
+    date: "2020",
+    description: "One HTML file, way too many colours, and absolutely no regrets.",
   },
 ];
 
