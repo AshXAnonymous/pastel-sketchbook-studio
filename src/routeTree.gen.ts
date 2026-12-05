@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiProgressPlatformRouteImport } from './routes/api.progress.$platform'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiProgressPlatformRoute = ApiProgressPlatformRouteImport.update({
+  id: '/api/progress/$platform',
+  path: '/api/progress/$platform',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/progress/$platform': typeof ApiProgressPlatformRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/progress/$platform': typeof ApiProgressPlatformRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/progress/$platform': typeof ApiProgressPlatformRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/api/progress/$platform'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/api/progress/$platform'
+  id: '__root__' | '/' | '/api/progress/$platform'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiProgressPlatformRoute: typeof ApiProgressPlatformRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/progress/$platform': {
+      id: '/api/progress/$platform'
+      path: '/api/progress/$platform'
+      fullPath: '/api/progress/$platform'
+      preLoaderRoute: typeof ApiProgressPlatformRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiProgressPlatformRoute: ApiProgressPlatformRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

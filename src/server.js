@@ -7,7 +7,25 @@ let serverEntryPromise;
 
 async function getServerEntry() {
   if (!serverEntryPromise) {
-    serverEntryPromise = import("@tanstack/react-start/server-entry").then((m) => m.default ?? m);
+    serverEntryPromise = import("@tanstack/react-start/server").then(
+      ({ createServerEntry, createStartHandler, defaultStreamHandler }) => {
+        const handleRequest = createStartHandler(defaultStreamHandler);
+
+        return createServerEntry({
+          async fetch(request, options) {
+            try {
+              return await handleRequest(request, options);
+            } catch (error) {
+              // Treat a client disconnect as cancellation before Start reports it as a 500.
+              if (request.signal.aborted && error === request.signal.reason) {
+                return new Response(null, { status: 499 });
+              }
+              throw error;
+            }
+          },
+        });
+      },
+    );
   }
   return serverEntryPromise;
 }

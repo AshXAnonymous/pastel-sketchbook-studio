@@ -186,6 +186,7 @@ export const sections = [
   { id: "about", label: "about me ✿" },
   { id: "work", label: "my little universe ✦" },
   { id: "milestones", label: "My Milestones" },
+  { id: "progress", label: "progress" },
   { id: "contact", label: "say hello! ☁" },
 ];
 

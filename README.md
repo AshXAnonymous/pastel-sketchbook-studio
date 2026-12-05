@@ -8,6 +8,7 @@ Ansh Verma's personal portfolio presents his full-stack development and design w
 
 - **About and skills.** Interactive skill cards feature examples from the Vastramaya storefront, Saathi, and this portfolio.
 - **Work and services.** The project showcase features Vastramaya, Saathi, and the Rashtra Bharti website rebuild alongside a milestone timeline and services in web development, UI/UX design, and animation.
+- **Coding progress.** GitHub and LeetCode cards show public contributions, activity, and problem-solving stats.
 - **Interactive details.** The site includes a skippable intro, clickable doodles, and four color themes. The theme switcher remembers the visitor's choice.
 - **Résumé and contact.** The homepage links to a PDF résumé and offers a contact form, email, and social links.
 
@@ -40,8 +41,17 @@ Open [the local portfolio](http://localhost:8080).
 | -------------------------------------------------------- | -------------------------------------------------------------------------- |
 | [`src/data/portfolio.js`](src/data/portfolio.js)         | Profile, bio, project cards, milestone entries, services, and social links |
 | [`src/components/about.jsx`](src/components/about.jsx)   | Interactive skill groups and their examples                                |
+| [`src/data/progress.js`](src/data/progress.js)           | GitHub and LeetCode handles and the refresh interval                       |
 | [`src/styles.css`](src/styles.css)                       | Color themes, typography, and sketchbook styles                            |
 | [`public/Doc/My Resume.pdf`](public/Doc/My%20Resume.pdf) | Résumé linked from the homepage                                            |
+
+## Live progress feeds
+
+The progress section requests the GitHub and LeetCode snapshots from the app’s same-origin `/api/progress/github` and `/api/progress/leetcode` endpoints. Both use public profile data and work without API keys.
+
+- GitHub supplies the contribution calendar from the public profile and the repository count, primary languages, and recent events from its REST API. Language percentages use up to 100 recently updated public, non-fork repositories with a primary language.
+- LeetCode’s public profile GraphQL endpoint supplies solved counts, difficulty breakdowns, global rank, recent accepted submissions, and submission dates. The card shows the most recent 90 days of submissions.
+- Both streaks are calculated over the most recent 365 days of calendar data. Successful snapshots are cached for 15 minutes, and the cards refresh while the tab is active. Each card shows when its snapshot was updated and can show the last saved snapshot during a temporary outage.
 
 ## Deployment
 

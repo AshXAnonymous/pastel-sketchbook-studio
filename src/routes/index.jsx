@@ -7,6 +7,7 @@ import { Nav } from "@/components/nav";
 import { Hero } from "@/components/hero";
 import { About } from "@/components/about";
 import { Work } from "@/components/work";
+import { Progress } from "@/components/progress";
 import { Services } from "@/components/services";
 import { Contact, Footer } from "@/components/contact";
 import { MoodSwitcher, ComplimentButton, BackToTop, CuteCursor } from "@/components/fun";
@@ -53,6 +54,7 @@ function Index() {
         <Hero />
         <About />
         <Work />
+        <Progress />
         <Services />
         <Contact />
       </main>
