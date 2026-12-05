@@ -237,6 +237,15 @@
   }
 }
 
+@keyframes project-number-flip {
+  from {
+    transform: perspective(8rem) rotateY(0turn);
+  }
+  to {
+    transform: perspective(8rem) rotateY(1turn);
+  }
+}
+
 @keyframes floaty {
   0%,
   100% {

@@ -1,13 +1,15 @@
-import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { ArrowUpRight, FileText, Github, Maximize2 } from "lucide-react";
+import { motion } from "motion/react";
 import { experience, projects } from "@/data/portfolio";
-import { Arrow, SectionTechDoodles, SectionTitle, Squiggle, Star } from "./doodles";
+import { cn } from "@/lib/utils";
+import { SectionTechDoodles, SectionTitle } from "./doodles";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog";
 
-const cardTints = ["bg-pink/60", "bg-sky/60", "bg-butter/60", "bg-mint/60"];
+const actionIcons = { github: Github, resume: FileText };
+const actionStyle =
+  "sketch inline-flex min-h-11 items-center justify-center gap-1.5 px-2 py-1.5 text-center font-marker text-lg leading-none font-bold text-ink";
 
 export function Work() {
-  const [openProject, setOpenProject] = useState(null);
-
   return (
     <section id="work" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-24">
       <SectionTitle
@@ -17,102 +19,162 @@ export function Work() {
         things i&apos;ve made ✦
       </SectionTitle>
 
-      <div className="grid gap-8 sm:grid-cols-2">
-        {projects.map((p, i) => (
-          <motion.article
-            key={p.id}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ delay: i * 0.08 }}
-            whileHover={{ y: -8, rotate: i % 2 ? 1.5 : -1.5 }}
-            className={`paper grain group relative ${cardTints[i % 4]} p-5`}
-          >
-            <div className="relative flex h-44 items-center justify-center rounded-2xl border-2 border-dashed border-ink/25 bg-card/70">
-              <span className="font-display text-5xl text-ink/60 transition-transform group-hover:scale-110">
-                {p.emoji}
-              </span>
-              <span className="absolute right-3 top-3 font-marker text-base text-ink-soft">
-                {p.year}
-              </span>
-            </div>
-
-            <div className="mt-4 flex items-baseline gap-2">
-              <span className="font-marker text-lg text-ink-soft">{p.index}</span>
-              <h3 className="text-2xl text-ink">{p.title}</h3>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{p.description}</p>
-
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {p.tags.map((t) => (
-                <li key={t} className="rounded-full bg-card/80 px-3 py-1 text-xs text-ink-soft">
-                  {t}
-                </li>
-              ))}
-            </ul>
-
-            <button
-              onClick={() => setOpenProject(p)}
-              className="sketch mt-5 inline-flex items-center gap-2 bg-card px-4 py-2 font-marker text-lg text-ink transition-transform group-hover:-rotate-2"
-            >
-              view project
-              <Arrow className="h-4 w-8 text-ink/50 transition-transform group-hover:translate-x-1" />
-            </button>
-
-            <span className="absolute -left-4 -top-4 text-ink/40 opacity-0 transition-opacity group-hover:opacity-100">
-              <Star className="h-8 w-8" />
-            </span>
-          </motion.article>
+      <div className="grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.id} project={project} index={index} />
         ))}
       </div>
 
       <Timeline />
-
-      <AnimatePresence>
-        {openProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setOpenProject(null)}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/35 p-5 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ scale: 0.9, y: 20, rotate: -2 }}
-              animate={{ scale: 1, y: 0, rotate: 0 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              role="dialog"
-              aria-label={openProject.title}
-              className="paper grain w-full max-w-lg bg-card p-7"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="text-3xl text-ink">
-                  {openProject.emoji} {openProject.title}
-                </h3>
-                <button
-                  onClick={() => setOpenProject(null)}
-                  className="sketch bg-pink/70 px-3 py-1 font-marker text-lg text-ink"
-                >
-                  close ✕
-                </button>
-              </div>
-              <Squiggle className="my-4 h-3 w-32 text-primary/60" />
-              <p className="leading-relaxed text-ink-soft">{openProject.longDescription}</p>
-              <p className="mt-4 font-marker text-lg text-ink-soft">
-                {openProject.year} · {openProject.tags.join(" · ")}
-              </p>
-              <a
-                href={openProject.link}
-                className="sketch mt-6 inline-block bg-primary px-5 py-2 font-marker text-lg text-primary-foreground"
-              >
-                visit the live thing →
-              </a>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
+  );
+}
+
+function ProjectCard({ project, index }) {
+  const { id, title, category, color, description, image, tags, liveUrl, secondary } = project;
+
+  return (
+    <article
+      aria-labelledby={`project-${id}-title`}
+      style={{ "--project-accent": `var(--pastel-${color})` }}
+      className="paper grain group row-span-5 grid min-w-0 grid-rows-subgrid gap-y-3.5 overflow-hidden transition-transform motion-safe:hover:-translate-y-1"
+    >
+      <header className="grid grid-cols-[3.5rem_minmax(0,1fr)] border-b-2 border-ink/25 bg-(--project-accent)/45">
+        <div
+          aria-hidden="true"
+          className="grid min-h-18 place-items-center border-r-2 border-ink/25 bg-(--project-accent)"
+        >
+          <span className="font-marker text-3xl leading-none font-bold text-ink tabular-nums motion-safe:group-hover:animate-[project-number-flip_0.55s_ease-in-out]">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
+        <div className="flex flex-col justify-center gap-1 px-3 py-2.5 sm:px-4">
+          <h3 id={`project-${id}-title`} className="text-xl leading-snug text-ink">
+            {title}
+          </h3>
+          <p className="font-marker text-lg leading-none text-ink-soft">{category}</p>
+        </div>
+      </header>
+
+      <p className="mx-4 text-sm leading-relaxed text-ink-soft">{description}</p>
+
+      <Dialog>
+        <DialogTrigger asChild>
+          <button
+            type="button"
+            aria-label={`Enlarge ${title} preview`}
+            className="relative z-10 mx-4 grid aspect-[2.12] min-w-0 cursor-zoom-in place-items-center overflow-hidden rounded-xl border-2 border-ink/40 bg-(--project-accent)/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            <ProjectImage image={image} thumbnail />
+            <span className="absolute right-2 bottom-2 grid size-7 place-items-center rounded-full border border-ink/25 bg-card/90 text-ink">
+              <Maximize2 aria-hidden="true" className="size-3.5" />
+            </span>
+          </button>
+        </DialogTrigger>
+        <DialogContent className="paper z-[85] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-5xl gap-3 overflow-y-auto bg-card p-5 sm:rounded-2xl sm:p-6">
+          <DialogTitle className="pr-8 font-display text-xl leading-snug font-normal text-ink sm:text-2xl">
+            {title}
+          </DialogTitle>
+          <DialogDescription className="text-sm leading-relaxed text-ink-soft">
+            {description}
+          </DialogDescription>
+          <div className="overflow-hidden rounded-xl border-2 border-ink/35">
+            <ProjectImage image={image} />
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <ul aria-label="Project tags" className="mx-4 flex flex-wrap content-start gap-1.5">
+        {tags.map((tag) => (
+          <li
+            key={tag}
+            className="rounded-full border border-ink/20 bg-(--project-accent)/35 px-2.5 py-1 text-xs font-semibold text-ink"
+          >
+            {tag}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mx-4 mb-4 grid grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-2">
+        <a
+          href={liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${title} live (opens in a new tab)`}
+          className={cn(
+            actionStyle,
+            "bg-(--project-accent) transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          )}
+        >
+          Visit live <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+        </a>
+        <SecondaryAction action={secondary} />
+      </div>
+    </article>
+  );
+}
+
+function ProjectImage({ image, thumbnail }) {
+  const { src, alt, width, height, crop, enhance } = image;
+  const preview = (
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+      className={cn(
+        "block",
+        crop ? "absolute h-auto max-w-none" : "h-auto w-full",
+        thumbnail && !crop && "absolute inset-0 h-full object-cover object-[center_48%]",
+        enhance && "brightness-[1.06] contrast-[1.04] saturate-[1.05]",
+      )}
+      style={
+        crop && {
+          width: `${(width / crop.width) * 100}%`,
+          left: `${(-crop.left / crop.width) * 100}%`,
+          top: `${(-crop.top / crop.height) * 100}%`,
+        }
+      }
+    />
+  );
+
+  return crop ? (
+    <span
+      className="relative block w-full overflow-hidden"
+      style={{ aspectRatio: `${crop.width} / ${crop.height}` }}
+    >
+      {preview}
+    </span>
+  ) : (
+    preview
+  );
+}
+
+function SecondaryAction({ action }) {
+  const Icon = actionIcons[action.icon];
+  const label = (
+    <>
+      <Icon aria-hidden="true" className="size-4 shrink-0" />
+      {action.label}
+    </>
+  );
+
+  return action.href ? (
+    <a
+      href={action.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(
+        actionStyle,
+        "bg-card transition-colors hover:bg-secondary/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+      )}
+    >
+      {label}
+    </a>
+  ) : (
+    <span className={cn(actionStyle, "border-ink/30 bg-card text-ink-soft")}>{label}</span>
   );
 }
 

@@ -34,52 +34,70 @@ export const skills = [
 
 export const projects = [
   {
-    id: "sunny",
-    index: "01",
-    title: "Sunny",
-    description: "A cheerful weather companion that turns forecasts into little illustrated moods.",
-    longDescription:
-      "Demo project. Sunny reimagines the weather app as a daily illustrated postcard — every forecast gets its own doodle, palette and tiny animation.",
-    tags: ["React", "TypeScript", "API"],
-    year: "2024",
-    link: "#",
-    emoji: "☀",
+    id: "vastramaya",
+    title: "Vastramaya",
+    category: "E-commerce",
+    color: "butter",
+    description:
+      "A modern saree marketplace bringing traditional weaves online with a premium shopping experience.",
+    image: {
+      src: "/projects/vastramaya.png",
+      alt: "Vastramaya storefront with a floral saree and four collection tiles",
+      width: 1021,
+      height: 1003,
+      crop: { left: 45, top: 258, width: 938, height: 442 },
+    },
+    tags: ["React", "Node.js", "PostgreSQL", "Tailwind CSS", "Cloudinary"],
+    liveUrl: "https://vastramaya.co.in/",
+    secondary: {
+      label: "GitHub",
+      icon: "github",
+      href: "https://github.com/DateOnVybe/Vastramaya",
+    },
   },
   {
-    id: "bubble",
-    index: "02",
-    title: "Bubble",
-    description: "A tiny social space for small groups, built around soft edges and slow feeds.",
-    longDescription:
-      "Demo project. Bubble is a calm alternative to endless scrolling — posts float in, gently pop, and nothing shouts for attention.",
-    tags: ["Node.js", "Realtime", "UI/UX"],
-    year: "2024",
-    link: "#",
-    emoji: "☁",
+    id: "saathi",
+    title: "Saathi",
+    category: "Wellness platform",
+    color: "lilac",
+    description:
+      "Your AI-powered companion for better mental health. Track your mood, understand yourself and grow daily.",
+    image: {
+      src: "/projects/saathi.png",
+      alt: "Saathi onboarding screen titled Your Mind Matters",
+      width: 977,
+      height: 897,
+      crop: { left: 47, top: 247, width: 892, height: 421 },
+    },
+    tags: ["React", "TensorFlow", "Tailwind CSS", "AI/ML", "Vite"],
+    liveUrl: "https://saathi-wellness-hub.vercel.app/",
+    secondary: {
+      label: "GitHub",
+      icon: "github",
+      href: "https://github.com/AshXAnonymous/Saathi-WellnessHub",
+    },
   },
   {
-    id: "dreamy",
-    index: "03",
-    title: "Dreamy",
-    description: "A dream journal that sketches your notes into pastel collages overnight.",
-    longDescription:
-      "Demo project. Write half-asleep, wake up to a scrapbook page. Dreamy stitches text, colour and doodles into a keepsake.",
-    tags: ["Next.js", "Canvas", "AI"],
-    year: "2023",
-    link: "#",
-    emoji: "🌙",
-  },
-  {
-    id: "sprinkle",
-    index: "04",
-    title: "Sprinkle",
-    description: "A component kit of joyful micro-interactions for people who like confetti.",
-    longDescription:
-      "Demo project. Sprinkle is a small library of springy, delightful components — buttons that wiggle, toasts that bounce, cursors that sparkle.",
-    tags: ["Motion", "Design System", "OSS"],
-    year: "2023",
-    link: "#",
-    emoji: "✦",
+    id: "rashtra-bharti",
+    title: "Rashtra Bharti Public Inter College",
+    category: "Web development internship",
+    color: "sky",
+    description:
+      "I rebuilt the school’s website in React during my June–July 2026 internship, improving accessibility and mobile responsiveness for 50+ monthly visitors.",
+    image: {
+      src: "/projects/rashtra-bharti.png",
+      alt: "School homepage showing the Rashtra Bharti campus and admissions links",
+      width: 1902,
+      height: 1095,
+      enhance: true,
+    },
+    tags: ["React", "Accessibility", "Responsive design"],
+    liveUrl: "https://www.rashtrabhartipublicintercollege.com/",
+    secondary: {
+      label: "GitHub",
+      icon: "github",
+      href: "https://github.com/AshXAnonymous/RashtraBharti",
+    },
   },
 ];
 
