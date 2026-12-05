@@ -6,7 +6,7 @@ Ansh Verma's personal portfolio presents his full-stack development and design w
 
 ## Portfolio highlights
 
-- **About and skills.** Interactive skill cards feature examples from the Vastramaya storefront, Saathi, and the Rashtra Bharti Public Inter College website rebuild.
+- **About and skills.** Interactive skill cards feature examples from the Vastramaya storefront, Saathi, and this portfolio.
 - **Work and services.** The project showcase features Vastramaya, Saathi, and the Rashtra Bharti website rebuild alongside a milestone timeline and services in web development, UI/UX design, and animation.
 - **Interactive details.** The site includes a skippable intro, clickable doodles, and four color themes. The theme switcher remembers the visitor's choice.
 - **Résumé and contact.** The homepage links to a PDF résumé and offers a contact form, email, and social links.

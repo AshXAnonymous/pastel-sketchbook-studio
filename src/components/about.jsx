@@ -97,8 +97,8 @@ const skillDescriptions = {
     topics: ["Components", "Responsive UI", "Accessibility"],
     proficiency: 92,
     focus: "My main frontend tool",
-    project: "Rashtra Bharti Public Inter College",
-    example: "I rebuilt the school site with a more responsive layout.",
+    project: "This portfolio",
+    example: "I used React for the responsive project cards and screenshot previews.",
   },
   "Next.js": {
     mark: "N",

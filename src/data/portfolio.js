@@ -52,7 +52,7 @@ export const projects = [
     secondary: {
       label: "GitHub",
       icon: "github",
-      href: "https://github.com/DateOnVybe/Vastramaya",
+      href: "https://github.com/DateOnVybe/Vastra.git",
     },
   },
   {
@@ -83,7 +83,7 @@ export const projects = [
     category: "Web development internship",
     color: "sky",
     description:
-      "I rebuilt the school’s website in React during my June–July 2026 internship, improving accessibility and mobile responsiveness for 50+ monthly visitors.",
+      "I rebuilt the school’s website during my June–July 2026 internship, improving accessibility and mobile responsiveness for 50+ monthly visitors.",
     image: {
       src: "/projects/rashtra-bharti.png",
       alt: "School homepage showing the Rashtra Bharti campus and admissions links",
@@ -91,7 +91,7 @@ export const projects = [
       height: 1095,
       enhance: true,
     },
-    tags: ["React", "Accessibility", "Responsive design"],
+    tags: ["HTML", "CSS", "JavaScript", "Google Maps embed"],
     liveUrl: "https://www.rashtrabhartipublicintercollege.com/",
     secondary: {
       label: "GitHub",
