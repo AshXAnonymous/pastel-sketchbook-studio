@@ -1,0 +1,346 @@
+.roadmap {
+  --roadmap-rail-x: 0.65rem;
+  --roadmap-card-gap: 2rem;
+  padding-inline: clamp(0.25rem, 1.5vw, 1.25rem);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklab, var(--pastel-lilac) 42%, transparent),
+    transparent 76%
+  );
+}
+
+.roadmap-spine {
+  position: absolute;
+  inset-block: 0;
+  left: var(--roadmap-rail-x);
+  width: 2px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.roadmap-ink {
+  height: 100%;
+  transform-origin: top;
+  border-radius: 1px;
+  background: color-mix(in oklab, var(--pastel-lilac) 45%, var(--primary));
+}
+
+.roadmap-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--roadmap-card-gap) minmax(0, 1fr);
+  align-items: center;
+}
+
+.roadmap-pin {
+  position: relative;
+  grid-area: 1 / 1;
+  justify-self: start;
+  width: 0;
+  height: 0;
+  margin-left: var(--roadmap-rail-x);
+  pointer-events: none;
+}
+
+.roadmap-year {
+  padding-block: 0.7rem 0.9rem;
+}
+
+.roadmap-year:first-child {
+  padding-top: 0;
+}
+
+.roadmap-tab {
+  grid-area: 1 / 2;
+  justify-self: start;
+  color: var(--ink);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  rotate: -3deg;
+  filter: drop-shadow(2px 3px 0 var(--border));
+}
+
+.roadmap-tab span {
+  display: block;
+  padding: 0.25rem 1.3rem 0.4rem;
+  background: var(--pastel-mint);
+  clip-path: polygon(
+    1% 0,
+    100% 4%,
+    97% 21%,
+    100% 36%,
+    97% 55%,
+    100% 71%,
+    97% 84%,
+    99% 99%,
+    0 96%,
+    3% 82%,
+    0 65%,
+    3% 49%,
+    0 28%,
+    3% 13%
+  );
+}
+
+.roadmap-year:first-child .roadmap-tab span {
+  background: var(--pastel-lilac);
+}
+
+.roadmap-stop {
+  --roadmap-lift: 0px;
+  --roadmap-border: color-mix(in oklab, var(--ink) 37%, transparent);
+  --roadmap-shadow: 3px 5px 0 color-mix(in oklab, var(--ink) 20%, transparent);
+  --roadmap-dot-fill: var(--pastel-butter);
+  --roadmap-connection: color-mix(in oklab, var(--ink) 65%, transparent);
+  padding-block: 0.65rem;
+}
+
+.roadmap-stop:is(:focus-within, :has(.roadmap-entry:hover)) {
+  --roadmap-lift: -3px;
+  --roadmap-border: var(--primary);
+  --roadmap-shadow: 4px 8px 0 color-mix(in oklab, var(--ink) 27%, transparent);
+  --roadmap-dot-fill: var(--primary);
+  --roadmap-connection: var(--primary);
+}
+
+.roadmap-stop:last-child {
+  padding-bottom: 1rem;
+}
+
+.roadmap-connector,
+.roadmap-dot {
+  position: absolute;
+  top: 0;
+  transition: background-color 160ms ease;
+}
+
+.roadmap-connector {
+  left: 0;
+  width: calc(var(--roadmap-card-gap) - var(--roadmap-rail-x));
+  height: 1.5px;
+  translate: 0 -50%;
+  background: var(--roadmap-connection);
+}
+
+.roadmap-dot {
+  z-index: 1;
+  left: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  translate: -50% -50%;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--roadmap-dot-fill);
+}
+
+.roadmap-entry {
+  --roadmap-enter-x: 0.9rem;
+  grid-area: 1 / 2;
+  min-width: 0;
+}
+
+.roadmap-card {
+  padding: 0.95rem 1rem 1.1rem;
+  translate: 0 var(--roadmap-lift);
+  border-color: var(--roadmap-border);
+  border-radius: 7% 5% 5% 4% / 6% 6% 6% 6%;
+  background-color: color-mix(in oklab, var(--pastel-cream) 74%, var(--card));
+  box-shadow: var(--roadmap-shadow);
+  transition:
+    translate 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.roadmap-card::before {
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  width: 4.25rem;
+  height: 1rem;
+  translate: -50% 0;
+  rotate: 3deg;
+  border: 1px dashed color-mix(in oklab, var(--ink) 21%, transparent);
+  background: repeating-linear-gradient(
+      126deg,
+      transparent 0 10px,
+      color-mix(in oklab, var(--card) 58%, transparent) 10px 11px
+    )
+    var(--roadmap-tape);
+  content: "";
+  pointer-events: none;
+}
+
+.roadmap-stop[data-side="left"] .roadmap-card::before {
+  rotate: -3deg;
+}
+
+.roadmap-month {
+  display: inline-block;
+  padding: 0.02rem 0.65rem 0.12rem;
+  border-radius: 1rem 0.65rem 0.9rem 0.55rem / 0.55rem 0.6rem 0.45rem 0.65rem;
+  background: var(--pastel-lilac);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.roadmap-link {
+  overflow-wrap: anywhere;
+}
+
+.roadmap-margin {
+  display: none;
+  pointer-events: none;
+}
+
+.roadmap-margin[data-art="note"] {
+  display: block;
+  grid-area: 2 / 2;
+  justify-self: end;
+  margin: 0.55rem 0.55rem 0.3rem 0;
+}
+
+.roadmap-note,
+.roadmap-signoff {
+  position: relative;
+}
+
+.roadmap-note {
+  rotate: -7deg;
+}
+
+.roadmap-note::after,
+.roadmap-signoff::after {
+  position: absolute;
+  right: 9%;
+  bottom: -0.18em;
+  left: 12%;
+  height: 0.2em;
+  border-top: 2px solid color-mix(in oklab, var(--pastel-lilac) 44%, var(--primary));
+  border-radius: 60% 50% 0 0;
+  content: "";
+}
+
+.roadmap-ending {
+  --roadmap-enter-x: 0.45rem;
+  padding-block: 1rem 0.35rem;
+}
+
+.roadmap[data-transitions="true"] .roadmap-reveal {
+  transition: opacity 260ms ease-out;
+}
+
+.roadmap[data-transitions="true"] :is(.roadmap-entry, .roadmap-ending) {
+  transition:
+    opacity 260ms ease-out,
+    translate 260ms ease-out;
+}
+
+.roadmap[data-transitions="true"] :is(.roadmap-dot, .roadmap-connector) {
+  transition:
+    opacity 180ms ease-out,
+    background-color 160ms ease;
+}
+
+.roadmap-reveal[data-revealed="false"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.roadmap-entry[data-revealed="false"],
+.roadmap-ending[data-revealed="false"] {
+  translate: var(--roadmap-enter-x) 0;
+}
+
+@media (width >= 48rem) {
+  .roadmap {
+    --roadmap-rail-x: 50%;
+    --roadmap-card-gap: 2.35rem;
+  }
+
+  .roadmap-row {
+    grid-template-columns: minmax(0, 1fr) calc(2 * var(--roadmap-card-gap)) minmax(0, 1fr);
+  }
+
+  .roadmap-pin {
+    grid-column: 2;
+    justify-self: center;
+    margin-left: 0;
+  }
+
+  .roadmap-tab {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .roadmap-tab span {
+    padding-inline: 1.55rem;
+  }
+
+  .roadmap-stop {
+    padding-block: 0.7rem;
+  }
+
+  .roadmap-connector {
+    width: var(--roadmap-card-gap);
+  }
+
+  .roadmap-stop[data-side="left"] .roadmap-connector {
+    right: 0;
+    left: auto;
+  }
+
+  .roadmap-entry,
+  .roadmap-margin,
+  .roadmap-margin[data-art="note"] {
+    grid-row: 1;
+  }
+
+  .roadmap-stop[data-side="left"] .roadmap-entry,
+  .roadmap-stop[data-side="right"] .roadmap-margin {
+    grid-column: 1;
+  }
+
+  .roadmap-stop[data-side="right"] .roadmap-entry,
+  .roadmap-stop[data-side="left"] .roadmap-margin {
+    grid-column: 3;
+  }
+
+  .roadmap-stop[data-side="left"] .roadmap-entry {
+    --roadmap-enter-x: -0.9rem;
+  }
+
+  .roadmap-card {
+    padding: 1.15rem 1.35rem 1.3rem;
+  }
+
+  .roadmap-margin,
+  .roadmap-margin[data-art="note"] {
+    display: block;
+    justify-self: center;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .roadmap-ink {
+    transform: none !important;
+  }
+
+  .roadmap-reveal[data-revealed="false"] {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .roadmap-reveal[data-revealed="false"],
+  .roadmap-card {
+    translate: none;
+  }
+
+  .roadmap[data-transitions="true"] .roadmap-reveal,
+  .roadmap-card {
+    transition: none;
+  }
+}

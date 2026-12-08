@@ -103,28 +103,67 @@ export const projects = [
 
 export const experience = [
   {
-    role: "Creative Frontend Developer",
-    company: "Studio Pastel",
-    date: "2024 — now",
-    description: "Building playful marketing sites and interactive product pages for small brands.",
+    date: "2024-12",
+    title: "Hello, world!",
+    description:
+      "I ran my first program, saw “Hello World” on the screen, and wanted to see what else I could make.",
+    doodle: "laptop",
   },
   {
-    role: "Full-Stack Developer",
-    company: "Bubblewrap Labs",
-    date: "2023 — 2024",
-    description: "Shipped dashboards, APIs and a design system used across four products.",
+    date: "2025-01",
+    title: "My first web pages",
+    description:
+      "I turned a blank file into my first interactive web pages with HTML, CSS, and JavaScript.",
+    doodle: "note",
   },
   {
-    role: "Frontend Intern",
-    company: "Tiny Tools Co.",
-    date: "2022 — 2023",
-    description: "Learned a lot, broke a little, fixed it, then documented all of it.",
+    date: "2025-06",
+    title: "Beyond the browser",
+    description:
+      "I started learning how backends work and how to deploy a site so other people could use it.",
   },
   {
-    role: "Started drawing on computers",
-    company: "My bedroom",
-    date: "2020",
-    description: "One HTML file, way too many colours, and absolutely no regrets.",
+    date: "2025-08",
+    title: "Building at hackathons",
+    description: "I started competing in hackathons and placed in the top 10 several times.",
+    doodle: "trophy",
+  },
+  {
+    date: "2025-11",
+    title: "My first freelance project",
+    description:
+      "I took on my first client project and turned someone else’s idea into a working website.",
+  },
+  {
+    date: "2026-02",
+    title: "Started Tantra Developers",
+    description: "I formed and led a six-person team to take on real client projects together.",
+  },
+  {
+    date: "2026-06",
+    title: "My first internship and a new community",
+    description:
+      "I spent a month as a web development intern at Rashtra Bharti Public Inter College and was selected as a GeeksforGeeks Campus Ambassador.",
+  },
+  {
+    date: "2026-08",
+    title: "My first e-commerce client",
+    description:
+      "I built Vastramaya’s online saree storefront so customers could browse the collection at ",
+    link: { href: "https://vastramaya.co.in", label: "vastramaya.co.in" },
+  },
+  {
+    date: "2026-10",
+    title: "My DSA journey begins",
+    description:
+      "I started practising data structures and algorithms in Java and discovered I enjoy breaking tricky problems into steps I can solve.",
+    doodle: "tree",
+  },
+  {
+    date: "2026-11",
+    title: "Joined FreshMXN Labs",
+    description:
+      "I joined FreshMXN Labs as a technical support and campus ambassador intern, combining hands-on support with student outreach.",
   },
 ];
 

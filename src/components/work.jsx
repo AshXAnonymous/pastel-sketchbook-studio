@@ -1,8 +1,9 @@
 import { ArrowUpRight, FileText, Github, Maximize2 } from "lucide-react";
 import { motion } from "motion/react";
-import { experience, projects } from "@/data/portfolio";
+import { projects } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
-import { SectionTechDoodles, SectionTitle } from "./doodles";
+import { SectionTitle } from "./doodles";
+import { Roadmap } from "./roadmap";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog";
 
 const actionIcons = { github: Github, resume: FileText };
@@ -25,7 +26,7 @@ export function Work() {
         ))}
       </div>
 
-      <Timeline />
+      <Roadmap />
     </section>
   );
 }
@@ -175,68 +176,5 @@ function SecondaryAction({ action }) {
     </a>
   ) : (
     <span className={cn(actionStyle, "border-ink/30 bg-card text-ink-soft")}>{label}</span>
-  );
-}
-
-function Timeline() {
-  return (
-    <section
-      id="milestones"
-      aria-labelledby="milestones-title"
-      className="relative mt-24 scroll-mt-28"
-    >
-      <SectionTechDoodles left="branch" right="chip" />
-      <h3 id="milestones-title" className="mb-12 text-center text-3xl text-ink">
-        the road here ✎
-      </h3>
-      <div className="relative mx-auto max-w-3xl">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 20 100"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute left-4 top-0 h-full w-6 -translate-x-1/2 text-primary/50 sm:left-1/2"
-        >
-          <motion.path
-            d="M10 0 C 7 15, 13 30, 10 45 S 7 75, 10 100"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            strokeDasharray="3 3"
-            initial={{ pathLength: 0 }}
-            whileInView={{ pathLength: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 1.6, ease: "easeInOut" }}
-          />
-        </svg>
-
-        <ol className="space-y-8">
-          {experience.map((e, i) => (
-            <li key={e.role} className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute left-4 top-6 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-ink/50 bg-butter sm:left-1/2"
-              />
-              <motion.div
-                initial={{ opacity: 0, x: i % 2 ? 30 : -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ delay: 0.1 * i }}
-                className={`pl-14 sm:w-1/2 ${
-                  i % 2 ? "sm:ml-auto sm:pl-12" : "sm:pl-0 sm:pr-12 sm:text-right"
-                }`}
-              >
-                <div className="paper bg-card p-5">
-                  <p className="font-marker text-lg text-primary">{e.date}</p>
-                  <h4 className="mt-1 text-xl text-ink">{e.role}</h4>
-                  <p className="font-marker text-lg text-ink-soft">{e.company}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{e.description}</p>
-                </div>
-              </motion.div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
   );
 }
