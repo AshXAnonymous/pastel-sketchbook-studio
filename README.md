@@ -1,69 +1,82 @@
 # Ansh's Creative Canvas
 
-Ansh Verma's personal portfolio presents his full-stack development and design work in the style of a pastel sketchbook, with handwritten typography, paper textures, and hand-drawn illustrations.
+Ansh Verma’s developer portfolio is designed as an interactive pastel sketchbook. It brings together full-stack projects, design work, and public coding activity.
 
-[Visit the live portfolio on Vercel](https://ansh-verma-thesketchbook.vercel.app/)
+[Open the live portfolio](https://ansh-verma-thesketchbook.vercel.app/)
 
-## Portfolio highlights
+## Run locally
 
-- **About and skills.** Interactive skill cards feature examples from the Vastramaya storefront, Saathi, and this portfolio.
-- **Work and services.** The project showcase features Vastramaya, Saathi, and the Rashtra Bharti website rebuild alongside a milestone timeline and services in web development, UI/UX design, and animation.
-- **Coding progress.** GitHub and LeetCode cards show public contributions, activity, and problem-solving stats.
-- **Interactive details.** The site includes a skippable intro, clickable doodles, and four color themes. The theme switcher remembers the visitor's choice.
-- **Résumé and contact.** The homepage links to a PDF résumé and offers a contact form, email, and social links.
-
-## Tech stack
-
-The site uses JavaScript and React with TanStack Start for routing and server-side rendering, Tailwind CSS for styling, and Motion for animation. Vite runs the development server and builds the application. Nitro packages the production build for Vercel.
-
-## Local development
-
-Use Node.js 22.12 or later and npm. Install the locked dependencies and start the server from the repository root.
+Use Node.js 22.12 or later and npm. From the repository root, install the locked dependencies and start the development server.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [the local portfolio](http://localhost:8080).
+Open the site in your browser. [Local portfolio](http://localhost:8080/)
 
-| Command           | Purpose                              |
-| ----------------- | ------------------------------------ |
-| `npm run dev`     | Start the Vite development server    |
-| `npm run build`   | Generate the Vercel production build |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint`    | Run ESLint                           |
-| `npm run format`  | Format the repository with Prettier  |
+## What’s on the site
 
-## Updating portfolio content
+- **About and milestones** show Ansh’s background, interactive skill cards, and a timeline.
+- **Project showcase** features Vastramaya, Saathi, and the Rashtra Bharti website rebuild with screenshot previews and project links.
+- **Coding progress** shows public GitHub contributions and LeetCode problem-solving activity.
+- **Services** offers four illustrated cards that flip on hover, tap, Enter, or Space.
+- **Résumé and contact** provides a PDF résumé, a contact form, and social links. The postcard footer also links to the contact section.
 
-| File                                                     | Content                                                                    |
-| -------------------------------------------------------- | -------------------------------------------------------------------------- |
-| [`src/data/portfolio.js`](src/data/portfolio.js)         | Profile, bio, project cards, milestone entries, services, and social links |
-| [`src/components/about.jsx`](src/components/about.jsx)   | Interactive skill groups and their examples                                |
-| [`src/data/progress.js`](src/data/progress.js)           | GitHub and LeetCode handles and the refresh interval                       |
-| [`src/styles.css`](src/styles.css)                       | Color themes, typography, and sketchbook styles                            |
-| [`public/Doc/My Resume.pdf`](public/Doc/My%20Resume.pdf) | Résumé linked from the homepage                                            |
+Visitors can skip the intro, click the doodles, and switch between four pastel themes. The site remembers their theme choice.
 
-## Live progress feeds
+## Tech stack and commands
 
-The progress section requests the GitHub and LeetCode snapshots from the app’s same-origin `/api/progress/github` and `/api/progress/leetcode` endpoints. Both use public profile data and work without API keys.
+The site uses JavaScript and React. TanStack Start handles routing and server rendering, Tailwind CSS handles styling, and Motion handles animation. Vite runs the development server and builds the site. Nitro packages it for deployment.
 
-- GitHub supplies the contribution calendar from the public profile and the repository count, primary languages, and recent events from its REST API. Language percentages use up to 100 recently updated public, non-fork repositories with a primary language.
-- LeetCode’s public profile GraphQL endpoint supplies solved counts, difficulty breakdowns, global rank, recent accepted submissions, and submission dates. The card shows the most recent 90 days of submissions.
-- Both streaks are calculated over the most recent 365 days of calendar data. Successful snapshots are cached for 15 minutes, and the cards refresh while the tab is active. Each card shows when its snapshot was updated and can show the last saved snapshot during a temporary outage.
+| Command           | What it does                                      |
+| ----------------- | ------------------------------------------------- |
+| `npm run dev`     | Start the local development server                |
+| `npm run build`   | Create the production build                       |
+| `npm run preview` | Serve the production build locally after building |
+| `npm run lint`    | Check the code with ESLint                        |
+| `npm run format`  | Format the repository with Prettier               |
+
+## Where to make changes
+
+| What to update                                                     | Where to edit                                                                           |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Profile, bio, projects, milestones, service copy, and social links | [Portfolio data](src/data/portfolio.js)                                                 |
+| Skill groups and examples                                          | [About section](src/components/about.jsx)                                               |
+| GitHub and LeetCode handles and refresh interval                   | [Progress settings](src/data/progress.js)                                               |
+| Services card layout and illustrations                             | [Services component](src/components/services.jsx) · [Service artwork](public/services/) |
+| Contact form and footer                                            | [Contact component](src/components/contact.jsx)                                         |
+| Pastel colors, fonts, and paper styles                             | [Stylesheet](src/styles.css)                                                            |
+| Résumé linked from the homepage                                    | [Résumé PDF](public/Doc/My%20Resume.pdf)                                                |
+
+## How live progress works
+
+The cards get public profile data through the app server, so setup requires no API keys.
+
+- **GitHub** uses the public contribution calendar and REST API for contributions, repositories, and recent events. The language breakdown counts each repository’s primary language across up to 100 recent public repositories, excluding forks. The app serves this data at `/api/progress/github`.
+- **LeetCode** uses public profile data for solved counts, difficulty, rank, and recent accepted submissions. Its chart shows the last 90 days of submissions. The app serves this data at `/api/progress/leetcode`.
+- **Refresh and streaks.** Current and longest streaks use the last 365 days. The server caches successful responses for 15 minutes. The cards refresh at that interval while the tab is active and show when data was fetched. Cached data can still be shown during a temporary outage.
 
 ## Deployment
 
-The production build writes to `.vercel/output`. The Vercel configuration uses `npm ci` to install the locked dependencies. [Vercel configuration](vercel.json)
+On Vercel, the project installs dependencies with `npm ci` and builds to `.vercel/output` with `npm run build`. [Vercel configuration](vercel.json)
 
 ### Cloudflare preview
 
-To preview the Cloudflare build locally, select the Cloudflare preset and start Wrangler.
+Use the Cloudflare preset to build, then serve the generated output with Wrangler.
+
+**PowerShell**
+
+```powershell
+$env:NITRO_PRESET = "cloudflare-module"
+npm run build
+Remove-Item Env:NITRO_PRESET
+npm exec --yes --package=wrangler -- wrangler dev --config .output/server/wrangler.json
+```
+
+**Bash**
 
 ```sh
 NITRO_PRESET=cloudflare-module npm run build
 npm exec --yes --package=wrangler -- wrangler dev --config .output/server/wrangler.json
 ```
-
-In PowerShell, set `$env:NITRO_PRESET = "cloudflare-module"` before running the build and clear it afterward with `Remove-Item Env:NITRO_PRESET`.
