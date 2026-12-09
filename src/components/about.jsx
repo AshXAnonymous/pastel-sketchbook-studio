@@ -1,8 +1,19 @@
-import { Atom, Box, Coffee, Container, Figma, Layers, Leaf, Sprout, Waves } from "lucide-react";
+import {
+  Atom,
+  Box,
+  Coffee,
+  Container,
+  Figma,
+  Leaf,
+  Palette,
+  Server,
+  Waves,
+  Zap,
+} from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { bio, profile } from "@/data/portfolio";
-import { Arrow, Cloud, Heart, SectionTitle, Star, TechDoodle } from "./doodles";
+import { Arrow, Heart, SectionTitle, Star, TechDoodle } from "./doodles";
 
 const defaultSkill = "Frontend Development";
 const learningSkill = "Creative Development";
@@ -24,25 +35,25 @@ const skillGroups = [
     title: "Backend",
     skill: "Backend Development",
     color: "mint",
-    tools: ["Node.js", "Express", "Spring Boot"],
+    tools: ["Node.js", "Express"],
   },
   {
     title: "Database",
     skill: "Database",
     color: "sky",
-    tools: ["PostgreSQL", "MongoDB", "Redis"],
+    tools: ["PostgreSQL", "MongoDB", "Supabase"],
   },
   {
     title: "DevOps & Tools",
     skill: "DevOps & Tools",
     color: "lilac",
-    tools: ["Docker", "Git", "GitHub", "VS Code"],
+    tools: ["Docker", "Git", "GitHub", "VS Code", "Hostinger"],
   },
   {
-    title: "Extras",
+    title: "Design & Extras",
     skill: "UI/UX",
     color: "peach",
-    tools: ["Figma", "Linux", "Cloud", "More"],
+    tools: ["Figma", "Canva", "More"],
   },
 ];
 
@@ -145,14 +156,6 @@ const skillDescriptions = {
     project: "Vastramaya",
     example: "I used Express in the backend for the store’s catalog and checkout.",
   },
-  "Spring Boot": {
-    Icon: Sprout,
-    experience: "Spring Boot gives Java apps a starting point for building HTTP services.",
-    topics: ["Java", "REST APIs", "Services"],
-    proficiency: 54,
-    focus: "Java backend services",
-    example: "A shop API can look up products and validate new orders.",
-  },
   Database: {
     doodle: "database",
     experience: "I use SQL to keep the moving parts of an app organized.",
@@ -180,13 +183,14 @@ const skillDescriptions = {
     project: "Management systems",
     example: "I used MongoDB in the stack for school and restaurant management systems.",
   },
-  Redis: {
-    Icon: Layers,
-    experience: "Redis keeps short-lived data close at hand for quick lookups.",
-    topics: ["Caching", "Keys", "Expiry"],
-    proficiency: 49,
-    focus: "In-memory data",
-    example: "A store can cache a popular product list for a short time.",
+  Supabase: {
+    Icon: Zap,
+    experience: "I use Supabase to connect my apps to a hosted PostgreSQL database.",
+    topics: ["PostgreSQL", "Database APIs", "Data modeling"],
+    proficiency: 85,
+    focus: "Hosted databases for web apps",
+    project: "Vastramaya",
+    example: "I used Supabase and PostgreSQL for the store’s backend.",
   },
   "DevOps & Tools": {
     doodle: "terminal",
@@ -231,6 +235,14 @@ const skillDescriptions = {
     focus: "Day-to-day development",
     example: "A JSX edit and a build check can happen in the same workspace.",
   },
+  Hostinger: {
+    Icon: Server,
+    experience: "I use Hostinger to publish websites and manage their hosting setup.",
+    topics: ["Web hosting", "Domains", "Deployment"],
+    proficiency: 85,
+    focus: "Website hosting and domain setup",
+    example: "A site can be published and connected to its own domain.",
+  },
   "UI/UX": {
     doodle: "pen",
     experience: "I think through what someone needs at each step.",
@@ -248,22 +260,13 @@ const skillDescriptions = {
     focus: "Design and wireframing",
     example: "A clickable prototype can try out a checkout flow before it’s built.",
   },
-  Linux: {
-    mark: "🐧",
-    experience: "The Linux terminal is handy for managing files and running dev tools.",
-    topics: ["Shell", "Files", "Permissions"],
-    proficiency: 66,
-    focus: "Command-line workflows",
-    example: "Shell commands can check permissions and run a project’s build.",
-  },
-  Cloud: {
-    Icon: Cloud,
-    experience: "I use hosted environments to put full-stack apps online.",
-    topics: ["Hosting", "Deployment", "Configuration"],
-    proficiency: 65,
-    focus: "Live deployments",
-    project: "Vastramaya",
-    example: "I deployed the full-stack store as a live site.",
+  Canva: {
+    Icon: Palette,
+    experience: "I use Canva to create graphics and lay out presentations.",
+    topics: ["Graphics", "Presentations", "Templates"],
+    proficiency: 95,
+    focus: "Visual design and content creation",
+    example: "A template can keep a series of social posts visually consistent.",
   },
   More: {
     Icon: Star,
