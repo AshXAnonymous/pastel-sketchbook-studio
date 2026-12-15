@@ -1,7 +1,7 @@
 export const profile = {
   
   name: "ANSH VERMA",
-  greeting: "Hey! I'm Ansh 👋",
+  greeting: "Hey! I'm Ansh Verma👋",
   tagline: "creative developer • digital builder • curious creator",
   intro:
    "I build fun, thoughtful, and beautiful digital experiences with code, creativity, and lots of curiosity.",
