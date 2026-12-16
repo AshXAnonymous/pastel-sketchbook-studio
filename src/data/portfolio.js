@@ -176,6 +176,7 @@ export const services = [
     subtitle: "UI/UX and visual design",
     crop: { left: 84, top: 377, width: 361, height: 298 },
     details: ["UI/UX design", "wireframes and prototypes", "visual design"],
+    backDoodle: "pen",
   },
   {
     index: "02",
@@ -185,6 +186,7 @@ export const services = [
     subtitle: "Websites and web apps",
     crop: { left: 504, top: 377, width: 354, height: 296 },
     details: ["Responsive websites", "React apps", "API and backend integration"],
+    backDoodle: "code",
   },
   {
     index: "03",
@@ -194,6 +196,7 @@ export const services = [
     subtitle: "Animation and interactions",
     image: "/services/make-it-move.jpg",
     details: ["Scroll reveals", "page transitions", "micro-interactions"],
+    backDoodle: "paperPlane",
   },
   {
     index: "04",
@@ -203,6 +206,7 @@ export const services = [
     subtitle: "Custom tools and workflows",
     crop: { left: 1326, top: 377, width: 366, height: 296 },
     details: ["Custom dashboards", "admin panels", "tailored workflows"],
+    backDoodle: "branch",
   },
 ];
 

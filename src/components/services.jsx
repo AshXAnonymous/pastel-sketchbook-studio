@@ -2,7 +2,7 @@ import { RefreshCw } from "lucide-react";
 import { motion } from "motion/react";
 import { useId, useRef, useState } from "react";
 import { services } from "@/data/portfolio";
-import { SectionTitle, Star } from "./doodles";
+import { SectionTitle, Star, TechDoodle } from "./doodles";
 
 const cardOutline = "rounded-[7%_4%_5%_6%_/_5%_6%_4%_5%]";
 const faceStyle = `paper grain relative col-start-1 row-start-1 flex min-w-0 flex-col border-ink/65 p-4 shadow-[4px_6px_0_var(--border)] [backface-visibility:hidden] motion-reduce:aria-hidden:invisible xl:p-5 ${cardOutline}`;
@@ -93,12 +93,28 @@ function ServiceCard({ service }) {
           <ServiceHeading service={service} />
           <ul
             role="list"
-            className="mt-6 space-y-4 text-base leading-relaxed text-ink xl:mt-8 xl:text-lg 2xl:text-xl"
+            className="mt-5 rounded-[1rem_0.6rem_0.9rem_0.7rem] border border-ink/15 bg-cream/45 px-2.5 text-base leading-snug text-ink xl:mt-7 xl:px-3 xl:text-lg 2xl:text-xl"
           >
             {service.details.map((detail) => (
-              <li key={detail}>{detail}</li>
+              <li
+                key={detail}
+                className="flex items-baseline gap-2 border-ink/20 py-2 not-last:border-b not-last:border-dashed"
+              >
+                <span
+                  aria-hidden="true"
+                  className="relative -top-0.5 size-1.5 shrink-0 rotate-12 rounded-[2px] bg-ink/55"
+                />
+                <span>{detail}</span>
+              </li>
             ))}
           </ul>
+          <div aria-hidden="true" className="mt-auto flex items-end justify-end gap-1 px-1 pt-3">
+            <Star className="mb-3 size-6 -rotate-12 text-ink/45" />
+            <div className="paper relative grid size-11 rotate-9 place-items-center border border-ink/40 bg-cream/80 before:absolute before:-top-1.5 before:left-1/2 before:h-2.5 before:w-6 before:-translate-x-1/2 before:-rotate-12 before:border before:border-ink/15 before:bg-butter/90 xl:size-12">
+              <TechDoodle name={service.backDoodle} className="size-7 text-ink/80 xl:size-8" />
+            </div>
+            <Star className="mb-7 size-3 rotate-12 text-ink/50" />
+          </div>
         </div>
       </motion.div>
     </article>
