@@ -1,8 +1,15 @@
-import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, CodeXml, Github } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowUpRight, CodeXml, Github, RotateCw } from "lucide-react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { useRef } from "react";
-import { progressProfiles, progressRefreshMs } from "@/data/progress";
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  dayMs,
+  mergeProgress,
+  progressCacheMs,
+  progressProfiles,
+  progressRefreshMs,
+  utcDate,
+} from "@/data/progress";
 import { SectionTitle } from "./doodles";
 
 const platforms = [
@@ -51,18 +58,36 @@ const dateLabel = new Intl.DateTimeFormat("en-IN", {
   timeZone: "UTC",
 });
 const monthLabel = new Intl.DateTimeFormat("en-IN", { month: "short", timeZone: "UTC" });
+const calendarDateLabel = new Intl.DateTimeFormat("en-IN", {
+  dateStyle: "medium",
+  timeZone: "UTC",
+});
 const updatedLabel = new Intl.DateTimeFormat("en-IN", {
+  year: "numeric",
   month: "short",
   day: "numeric",
   hour: "numeric",
   minute: "2-digit",
   timeZone: "Asia/Kolkata",
 });
+const relativeTime = new Intl.RelativeTimeFormat("en");
 
-async function loadProgress(platform, signal) {
-  const response = await fetch(`/api/progress/${platform}`, { signal });
+async function loadProgress(platform, signal, manual, previous) {
+  const response = await fetch(`/api/progress/${platform}`, {
+    signal,
+    method: manual ? "POST" : "GET",
+  });
   if (!response.ok) throw new Error(`Could not load ${platform} progress`);
-  return response.json();
+  const snapshot = await response.json();
+  const progress = mergeProgress(previous(), snapshot);
+  if (!progress.stale && !signal.aborted) {
+    try {
+      localStorage.setItem(`portfolio-progress:${platform}`, JSON.stringify(progress));
+    } catch {
+      // The in-memory query still works when browser storage is unavailable.
+    }
+  }
+  return progress;
 }
 
 export function Progress() {
@@ -92,13 +117,72 @@ function ProgressCard({ platform, index }) {
   const reveal = useSpring(scrollYProgress, { stiffness: 145, damping: 28, mass: 0.35 });
   const x = useTransform(reveal, [0, 1], [index === 0 ? -76 : 76, 0]);
   const opacity = useTransform(reveal, [0, 0.85, 1], [0, 1, 1]);
-  const { data, isError, isFetching, refetch } = useQuery({
-    queryKey: ["portfolio-progress", platform.id],
-    queryFn: ({ signal }) => loadProgress(platform.id, signal),
-    staleTime: progressRefreshMs,
+  const queryClient = useQueryClient();
+  const queryKey = useMemo(() => ["portfolio-progress", platform.id], [platform.id]);
+  const manualRefresh = useRef(false);
+  const [ready, setReady] = useState(false);
+  const { data, isError, fetchStatus, refetch } = useQuery({
+    queryKey,
+    queryFn: ({ signal }) => {
+      const manual = manualRefresh.current;
+      manualRefresh.current = false;
+      return loadProgress(platform.id, signal, manual, () => queryClient.getQueryData(queryKey));
+    },
+    enabled: ready,
+    staleTime: ({ state }) => {
+      if (!state.data || state.data.day !== utcDate(Date.now())) return 0;
+      if (state.error || state.data.stale || state.data.partial) return progressCacheMs;
+      return Math.max(
+        0,
+        Date.parse(state.data.updatedAt) + progressRefreshMs - state.dataUpdatedAt,
+      );
+    },
+    refetchOnWindowFocus: ({ state }) =>
+      state.data?.day !== utcDate(Date.now()) ? "always" : true,
+    refetchOnReconnect: true,
     refetchInterval: progressRefreshMs,
-    retry: 1,
+    refetchIntervalInBackground: false,
+    retry: false,
   });
+
+  useEffect(() => {
+    if (!queryClient.getQueryData(queryKey)) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(`portfolio-progress:${platform.id}`));
+        if (saved?.day && Number.isFinite(Date.parse(saved.updatedAt))) {
+          queryClient.setQueryData(queryKey, saved, { updatedAt: Date.parse(saved.updatedAt) });
+        }
+      } catch {
+        // Storage can be unavailable or contain an older, invalid entry.
+      }
+    }
+    setReady(true);
+  }, [platform.id, queryClient, queryKey]);
+
+  useEffect(() => {
+    if (!ready) return;
+    let timer;
+    const schedule = () => {
+      const now = Date.now();
+      timer = window.setTimeout(
+        () => {
+          if (!document.hidden) void refetch({ cancelRefetch: false });
+          schedule();
+        },
+        dayMs - (now % dayMs),
+      );
+    };
+    schedule();
+    return () => window.clearTimeout(timer);
+  }, [ready, refetch]);
+
+  const refresh = () => {
+    if (!ready || queryClient.getQueryState(queryKey)?.fetchStatus !== "idle") return;
+    manualRefresh.current = true;
+    void refetch({ cancelRefetch: false });
+  };
+
+  const loading = !data && !isError;
   const Icon = platform.icon;
 
   return (
@@ -133,7 +217,7 @@ function ProgressCard({ platform, index }) {
           <Icon aria-hidden="true" className="mr-4 size-6 self-center text-ink-soft sm:mr-5" />
         </header>
 
-        <div className="flex flex-1 flex-col gap-5 p-4 sm:p-5">
+        <div className="flex min-w-0 flex-1 flex-col gap-5 p-4 sm:p-5">
           <dl className="grid grid-cols-2 gap-2 min-[540px]:grid-cols-4">
             {platform.metrics.map(([key, label], metricIndex) => (
               <div
@@ -142,7 +226,13 @@ function ProgressCard({ platform, index }) {
               >
                 <dt className="text-xs leading-snug font-semibold text-ink-soft">{label}</dt>
                 <dd className="font-marker text-xl leading-none font-bold text-ink tabular-nums sm:text-2xl">
-                  {data?.[key] == null ? "—" : number.format(data[key])}
+                  {loading ? (
+                    <Skeleton className="h-[1em] w-12" />
+                  ) : data?.[key] == null ? (
+                    "—"
+                  ) : (
+                    number.format(data[key])
+                  )}
                 </dd>
               </div>
             ))}
@@ -155,25 +245,7 @@ function ProgressCard({ platform, index }) {
               <LeetCodeDetails data={data} />
             )
           ) : (
-            <div className="grid min-h-60 place-items-center rounded-2xl border border-dashed border-ink/25 bg-(--progress-tint)/20 p-4 text-center">
-              <div>
-                <p role="status" className="font-marker text-lg text-ink-soft">
-                  {isError
-                    ? `${platform.name} progress is temporarily unavailable.`
-                    : `Loading ${platform.name} progress…`}
-                </p>
-                {isError && (
-                  <button
-                    type="button"
-                    disabled={isFetching}
-                    onClick={() => refetch()}
-                    className="sketch mt-2 cursor-pointer bg-card px-3 py-1 font-marker text-base text-ink hover:bg-(--progress-tint)/60 disabled:opacity-60"
-                  >
-                    Try again
-                  </button>
-                )}
-              </div>
-            </div>
+            <ProgressPlaceholder platform={platform} loading={loading} />
           )}
 
           <footer className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-ink/15 pt-3">
@@ -185,18 +257,14 @@ function ProgressCard({ platform, index }) {
             >
               {platform.name} profile <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
-            {data && (
-              <p className="text-xs text-ink-soft">
-                {data.stale || isError
-                  ? "Last saved "
-                  : data.partial
-                    ? "Partially updated "
-                    : "Updated "}
-                <time dateTime={data.updatedAt}>
-                  {updatedLabel.format(new Date(data.updatedAt))} IST
-                </time>
-              </p>
-            )}
+            <Freshness
+              data={data}
+              platform={platform}
+              isError={isError}
+              fetching={fetchStatus === "fetching"}
+              disabled={!ready || fetchStatus !== "idle"}
+              refresh={refresh}
+            />
           </footer>
         </div>
       </motion.article>
@@ -204,13 +272,148 @@ function ProgressCard({ platform, index }) {
   );
 }
 
+function Skeleton({ className }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`block rounded-md bg-(--progress-tint)/65 motion-safe:animate-pulse ${className}`}
+    />
+  );
+}
+
+function ProgressPlaceholder({ platform, loading }) {
+  const leetcode = platform.id === "leetcode";
+  return (
+    <>
+      <div className="min-h-36 lg:min-h-44">
+        <p role="status" className={loading ? "sr-only" : "font-marker text-lg text-ink-soft"}>
+          {loading
+            ? `Loading ${platform.name} progress…`
+            : `${platform.name} progress is temporarily unavailable.`}
+        </p>
+        {loading && (
+          <div className={leetcode ? leetcodeCharts : ""}>
+            {leetcode && (
+              <div>
+                <Skeleton className="h-5 w-28" />
+                <Skeleton className="mt-3 size-18 rounded-full!" />
+              </div>
+            )}
+            <div className={leetcode ? "max-w-56 lg:max-w-40" : undefined}>
+              <Skeleton className="h-5 w-32" />
+              <Skeleton className={`mt-3 w-full ${leetcode ? "h-26" : "h-20"}`} />
+              <Skeleton className={`mt-2 w-20 ${leetcode ? "h-7" : "h-4"}`} />
+            </div>
+          </div>
+        )}
+      </div>
+      <div aria-hidden="true" className={`${detailsGrid} min-h-32`}>
+        {loading &&
+          [0, 1].map((column) => (
+            <div key={column} className="space-y-2">
+              <Skeleton className="h-5 w-28" />
+              <Skeleton className="h-3 w-full" />
+              <Skeleton className="h-3 w-4/5" />
+              <Skeleton className="h-3 w-3/4" />
+            </div>
+          ))}
+      </div>
+    </>
+  );
+}
+
+function Freshness({ data, platform, isError, fetching, disabled, refresh }) {
+  const [now, setNow] = useState(null);
+  const updatedAt = data?.updatedAt;
+  useEffect(() => {
+    if (!updatedAt) return;
+    const tick = () => setNow(Date.now());
+    tick();
+    const elapsed = Math.max(0, Date.now() - Date.parse(updatedAt));
+    let interval;
+    const timeout = window.setTimeout(
+      () => {
+        tick();
+        interval = window.setInterval(tick, 60_000);
+      },
+      60_000 - (elapsed % 60_000),
+    );
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      window.clearTimeout(timeout);
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [updatedAt]);
+
+  const minutes = Math.max(0, Math.floor((now - Date.parse(updatedAt)) / 60_000));
+  const age =
+    !now || minutes < 1
+      ? "just now"
+      : minutes < 60
+        ? relativeTime.format(-minutes, "minute")
+        : minutes < 1440
+          ? relativeTime.format(-Math.floor(minutes / 60), "hour")
+          : relativeTime.format(-Math.floor(minutes / 1440), "day");
+  const stale = isError || data?.stale;
+  const action = `${isError && !data ? "Retry" : "Refresh"} ${platform.name} statistics`;
+
+  return (
+    <div className="flex min-w-0 items-center gap-1">
+      <div className="text-sm leading-tight text-ink-soft">
+        <p className="flex items-center gap-1.5 font-marker">
+          <span
+            aria-hidden="true"
+            className={`size-1.5 shrink-0 rounded-full ${stale || data?.partial ? "bg-amber-500" : data ? "bg-emerald-500" : "bg-ink/25"}`}
+          />
+          {data ? (
+            <span>
+              {stale ? "Last saved" : data.partial ? "Partially updated" : "Updated"}{" "}
+              <time dateTime={updatedAt} title={`${updatedLabel.format(new Date(updatedAt))} IST`}>
+                {age}
+              </time>
+            </span>
+          ) : isError ? (
+            "Try again"
+          ) : (
+            "Checking for updates"
+          )}
+        </p>
+        {data && (stale || data.partial) && (
+          <p role="status" className="mt-0.5 text-xs">
+            {stale
+              ? "Fresh data is unavailable right now."
+              : "Some statistics couldn’t be refreshed."}
+          </p>
+        )}
+      </div>
+      <button
+        type="button"
+        aria-label={action}
+        title={action}
+        aria-busy={fetching}
+        disabled={disabled}
+        onClick={refresh}
+        className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-ink-soft hover:bg-(--progress-tint)/65 focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-60"
+      >
+        <RotateCw
+          aria-hidden="true"
+          className={`size-4 -rotate-12 ${fetching ? "motion-safe:animate-[spin_1.6s_linear_infinite]" : ""}`}
+        />
+      </button>
+    </div>
+  );
+}
+
 const chartTitle = "font-marker text-xl leading-none font-bold text-ink";
-const detailsGrid = "grid gap-5 border-t border-ink/15 pt-4 min-[420px]:grid-cols-2";
+const detailsGrid =
+  "grid grid-cols-1 gap-5 border-t border-ink/15 pt-4 min-[420px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]";
+const leetcodeCharts = "grid grid-cols-1 gap-4 min-[420px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]";
 
 function GitHubDetails({ data }) {
   return (
     <>
-      <div className="lg:min-h-38">
+      <div className="min-h-36 lg:min-h-44">
         <Heatmap
           title="Contribution calendar"
           days={data.calendar}
@@ -233,7 +436,7 @@ function GitHubDetails({ data }) {
 
 function LeetCodeDetails({ data }) {
   const counts = data.difficulties;
-  const total = counts?.reduce((sum, item) => sum + item.count, 0) ?? 0;
+  const total = data.solved ?? 0;
   const distribution =
     counts?.map((item) => ({
       ...item,
@@ -242,7 +445,7 @@ function LeetCodeDetails({ data }) {
 
   return (
     <>
-      <div className="grid gap-4 min-[420px]:grid-cols-2 lg:min-h-38">
+      <div className={`${leetcodeCharts} lg:min-h-44`}>
         <SolvedRing data={counts} total={total} />
         <div className="min-w-0 max-w-56 lg:max-w-40">
           <Heatmap
@@ -261,8 +464,64 @@ function LeetCodeDetails({ data }) {
   );
 }
 
-function Heatmap({ title, days, levels, unit }) {
-  if (!days?.length) {
+const Heatmap = memo(function Heatmap({ title, days, levels, unit }) {
+  const grid = useRef(null);
+  const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [focusedIndex, setFocusedIndex] = useState(null);
+  const [tabStop, setTabStop] = useState(null);
+  const { cells, weeks, months, activeDays } = useMemo(() => {
+    if (!days?.length) return { cells: [], weeks: 0, months: [], activeDays: 0 };
+    const firstWeekday = new Date(days[0].date).getUTCDay();
+    const weeks = Math.ceil((firstWeekday + days.length) / 7);
+    const months = [];
+    let activeDays = 0;
+
+    const cells = days.map((day, index) => {
+      const offset = firstWeekday + index;
+      const column = Math.floor(offset / 7) + 1;
+      const month = day.date.slice(0, 7);
+      if (month !== months.at(-1)?.month) {
+        months.push({ month, column, label: monthLabel.format(new Date(day.date)) });
+      }
+      if (day.count > 0) activeDays += 1;
+      return {
+        ...day,
+        column,
+        row: (offset % 7) + 2,
+        label: `${calendarDateLabel.format(new Date(day.date))} · ${number.format(day.count)} ${day.count === 1 ? unit.slice(0, -1) : unit}`,
+      };
+    });
+    return { cells, weeks, months, activeDays };
+  }, [days, unit]);
+
+  useLayoutEffect(() => {
+    const element = grid.current;
+    if (!element) return;
+    const labels = Array.from(element.querySelectorAll("[data-calendar-month]"));
+    const alignMonths = () => {
+      const gap = Number.parseFloat(getComputedStyle(element).columnGap) * 2;
+      let nextLeft = element.getBoundingClientRect().right + gap;
+      // Give the newer month priority when its first column is shared with a partial month.
+      for (let index = labels.length - 1; index >= 0; index -= 1) {
+        const label = labels[index];
+        const { left, right } = label.getBoundingClientRect();
+        const fits = right + gap <= nextLeft + 0.05;
+        label.style.visibility = fits ? "visible" : "hidden";
+        if (fits) nextLeft = left;
+      }
+    };
+    alignMonths();
+    const observer = new ResizeObserver(alignMonths);
+    observer.observe(element);
+    for (const label of labels) observer.observe(label);
+    document.fonts?.addEventListener("loadingdone", alignMonths);
+    return () => {
+      observer.disconnect();
+      document.fonts?.removeEventListener("loadingdone", alignMonths);
+    };
+  }, [months]);
+
+  if (!weeks) {
     return (
       <div>
         <h4 className={chartTitle}>{title}</h4>
@@ -271,68 +530,86 @@ function Heatmap({ title, days, levels, unit }) {
     );
   }
 
-  const firstWeekday = new Date(days[0].date).getUTCDay();
-  const cells = [...Array(firstWeekday).fill(null), ...days];
-  const weeks = Math.ceil(cells.length / 7);
-  const columns = { gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` };
-  const months = [];
-
-  for (const [index, day] of cells.entries()) {
-    if (!day) continue;
-    const month = day.date.slice(0, 7);
-    const column = Math.floor(index / 7) + 1;
-    if (month !== months.at(-1)?.month && column < weeks - 1) {
-      months.push({ month, column, label: monthLabel.format(new Date(day.date)) });
-    }
-  }
+  const moveFocus = (event, index) => {
+    const movement = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 };
+    if (!(event.key in movement)) return;
+    event.preventDefault();
+    const nextIndex = Math.min(cells.length - 1, Math.max(0, index + movement[event.key]));
+    const next = grid.current.querySelector(`[data-calendar-day="${nextIndex}"]`);
+    next.focus({ preventScroll: true });
+    next.scrollIntoView({ block: "nearest", inline: "nearest" });
+    setHoveredIndex(null);
+    setFocusedIndex(nextIndex);
+    setTabStop(nextIndex);
+  };
 
   return (
     <div className="min-w-0">
       <h4 className={chartTitle}>{title}</h4>
       <div
-        role="img"
-        aria-label={`${days.length} days of ${unit}, with activity on ${days.filter((day) => day.count > 0).length} days`}
-        className="mt-3"
+        role="group"
+        aria-label={`${title}, ${days.length} days of ${unit}, with activity on ${activeDays} days. Use arrow keys to explore dates.`}
+        className="mt-3 max-w-full overflow-x-auto overscroll-x-contain"
+        onPointerLeave={() => setHoveredIndex(null)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocusedIndex(null);
+        }}
       >
         <div
-          aria-hidden="true"
-          className="mb-1 grid text-[0.65rem] leading-none text-ink-soft"
-          style={columns}
+          ref={grid}
+          className="grid grid-rows-[auto_repeat(7,auto)] gap-[var(--heatmap-gap)] overflow-clip [--heatmap-gap:0.125rem]"
+          style={{
+            "--heatmap-cell": unit === "contributions" ? "0.4375rem" : "0.5625rem",
+            gridTemplateColumns: `repeat(${weeks}, minmax(var(--heatmap-cell), 1fr))`,
+            minWidth: `calc(${weeks} * var(--heatmap-cell) + ${weeks - 1} * var(--heatmap-gap))`,
+          }}
         >
-          {months.map(({ month, column, label }, index) => (
+          {months.map(({ month, column, label }) => (
             <span
               key={month}
+              aria-hidden="true"
+              data-calendar-month={month}
               style={{ gridColumnStart: column, gridRowStart: 1 }}
-              className={weeks > 25 && index % 2 ? "hidden min-[540px]:block" : ""}
+              className="invisible w-max justify-self-start pb-0.5 text-[0.65rem] leading-none text-ink-soft"
             >
               {label}
             </span>
           ))}
-        </div>
-        <div
-          aria-hidden="true"
-          className="grid grid-flow-col grid-rows-7 gap-[2px]"
-          style={columns}
-        >
-          {cells.map((day, index) => (
-            <span
-              key={day?.date ?? `padding-${index}`}
-              title={day ? `${day.date} · ${number.format(day.count)} ${unit}` : undefined}
-              className={`aspect-square rounded-[2px] ${day ? levels[day.level] : ""}`}
+          {cells.map(({ date, column, row, label, level }, index) => (
+            <button
+              key={date}
+              type="button"
+              aria-label={label}
+              data-calendar-day={index}
+              tabIndex={index === (tabStop ?? cells.length - 1) ? 0 : -1}
+              style={{ gridColumnStart: column, gridRowStart: row }}
+              className={`aspect-square w-full cursor-pointer rounded-[2px] hover:ring-1 hover:ring-inset hover:ring-ink focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ink ${levels[level]}`}
+              onPointerEnter={() => setHoveredIndex(index)}
+              onFocus={() => {
+                setFocusedIndex(index);
+                setTabStop(index);
+              }}
+              onClick={() => setHoveredIndex(index)}
+              onKeyDown={(event) => moveFocus(event, index)}
             />
           ))}
         </div>
       </div>
-      <div aria-hidden="true" className="mt-2 flex items-center gap-1 text-[0.65rem] text-ink-soft">
-        Less{" "}
-        {levels.map((level) => (
-          <span key={level} className={`size-2 rounded-[2px] ${level}`} />
-        ))}{" "}
-        More
+      <div className="mt-2 flex flex-wrap items-start justify-between gap-x-2 gap-y-1 text-[0.65rem] text-ink-soft">
+        <div aria-hidden="true" className="flex items-center gap-1">
+          Less
+          {levels.map((level) => (
+            <span key={level} className={`size-2 rounded-[2px] ${level}`} />
+          ))}
+          More
+        </div>
+        <p aria-hidden="true" className={`min-h-4 ${unit === "submissions" ? "basis-full" : ""}`}>
+          {cells[hoveredIndex ?? focusedIndex]?.label}
+        </p>
       </div>
     </div>
   );
-}
+});
 
 function SolvedRing({ data, total }) {
   const easy = total ? (data[0].count / total) * 100 : 0;
