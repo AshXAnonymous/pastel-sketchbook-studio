@@ -1,4 +1,4 @@
-# Ansh's Creative Canvas
+# Ansh's Sketchbook
 
 Ansh Verma’s developer portfolio is designed as an interactive pastel sketchbook. It brings together full-stack projects, design work, and public coding activity.
 
